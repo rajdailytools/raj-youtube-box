@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="rytbFavGrad" x1="8" y1="12" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E62117" />
+      <stop offset="100%" stop-color="#FF5A52" />
+    </linearGradient>
+  </defs>
+  <!-- Subtle toolbox handle -->
+  <path d="M23 16V12.5C23 10.567 24.567 9 26.5 9H37.5C39.433 9 41 10.567 41 12.5V16" stroke="#E62117" stroke-width="4" stroke-linecap="round" />
+  <!-- Main creator utility box body -->
+  <rect x="6" y="16" width="52" height="40" rx="12" fill="url(#rytbFavGrad)" />
+  <!-- Subtle toolbox clasp line -->
+  <path d="M6 27H58" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" />
+  <!-- Crisp video play triangle -->
+  <path d="M26.5 28.5L41.5 36.5L26.5 44.5V28.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+</svg>

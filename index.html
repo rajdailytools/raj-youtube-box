@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajYouTubeBox — Smart YouTube Tools. Made Simple.</title>
+    <meta
+      name="description"
+      content="Explore free YouTube creator tools for earnings estimates, watch time, monetization progress, thumbnail checks, video duration, upload planning, and growth calculations."
+    />
+    <link rel="canonical" href="https://rajyoutubebox.online/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#E62117" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajYouTubeBox" />
+    <meta property="og:title" content="RajYouTubeBox — Smart YouTube Tools. Made Simple." />
+    <meta
+      property="og:description"
+      content="Explore free YouTube creator tools for earnings estimates, watch time, monetization progress, thumbnail checks, video duration, upload planning, and growth calculations."
+    />
+    <meta property="og:url" content="https://rajyoutubebox.online/" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajYouTubeBox — Smart YouTube Tools. Made Simple." />
+    <meta
+      name="twitter:description"
+      content="Free online YouTube tools for creators, channel owners, video editors, and digital marketers. Part of the RajToolBox Network."
+    />
+
+    <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent dark mode flash -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rytb-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Base WebSite JSON-LD -->
+    <script type="application/ld+json" id="base-website-schema">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RajYouTubeBox",
+        "url": "https://rajyoutubebox.online",
+        "description": "Smart YouTube Tools. Made Simple. Free online utilities for YouTube creators, video editors, channel owners, and digital marketers.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "RajToolBox Network",
+          "founder": {
+            "@type": "Person",
+            "name": "Raj Singh"
+          }
+        },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://rajyoutubebox.online/tools?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-white text-[#20242B] antialiased selection:bg-[#FFF4F2] selection:text-[#E62117] dark:bg-[#0E1116] dark:text-[#F3F5F8] dark:selection:bg-[#3A1618] dark:selection:text-[#FF7770]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

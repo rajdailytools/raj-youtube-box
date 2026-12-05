@@ -1,0 +1,6 @@
+{
+  "name": "RajYouTubeBox",
+  "description": "Smart YouTube Tools. Made Simple. Free online calculators and workflow utilities for YouTube creators, video editors, channel owners, and digital marketers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
