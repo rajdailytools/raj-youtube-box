@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_CONFIG } from '../config/site';
+import { AdsterraBanner, AdsterraNativeBanner } from '../components/AdUnit';
 
 export const AboutPage: React.FC = () => {
   useSEO({
@@ -81,6 +82,11 @@ export const AboutPage: React.FC = () => {
         </div>
       </section>
 
+      {/* 300x250 Banner between informational sections */}
+      <div className="my-10 flex justify-center">
+        <AdsterraBanner slot="300x250" />
+      </div>
+
       {/* About the Founder */}
       <section
         aria-labelledby="founder-heading"
@@ -118,6 +124,11 @@ export const AboutPage: React.FC = () => {
           {SITE_CONFIG.founderCredit} · Part of the {SITE_CONFIG.networkName}.
         </p>
       </section>
+
+      {/* Native Banner between Founder info and CTA */}
+      <div className="mb-10">
+        <AdsterraNativeBanner />
+      </div>
 
       {/* Independent Notice + CTA */}
       <section className="rounded-2xl bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">

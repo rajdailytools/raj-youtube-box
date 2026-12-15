@@ -5,6 +5,7 @@ import { CATEGORIES, TOOLS, type CategoryId } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 import { CategoryIcon } from '../components/ToolIcon';
 import { useSEO } from '../hooks/useSEO';
+import { AdsterraBanner, AdsterraNativeBanner } from '../components/AdUnit';
 
 export const CategoriesPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
@@ -107,36 +108,52 @@ export const CategoriesPage: React.FC = () => {
         ))}
       </div>
 
-      {/* Category Sections */}
-      <div className="space-y-14">
-        {categoriesToRender.map((category) => {
-          const catTools = TOOLS.filter((t) => t.category === category.id);
-          return (
-            <section key={category.id} aria-labelledby={`cat-heading-${category.id}`}>
-              <div className="flex items-start gap-3.5 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-[#FFF4F2] dark:bg-[#2B1719] text-[#E62117] dark:text-[#FF7770] flex items-center justify-center shrink-0 mt-0.5">
-                  <CategoryIcon name={category.iconName} className="w-5 h-5" />
+      {/* Category Sections with Desktop Sidebar (160x300) */}
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_176px] xl:gap-8 items-start">
+        <div className="min-w-0 space-y-14">
+          {categoriesToRender.map((category) => {
+            const catTools = TOOLS.filter((t) => t.category === category.id);
+            return (
+              <section key={category.id} aria-labelledby={`cat-heading-${category.id}`}>
+                <div className="flex items-start gap-3.5 mb-5">
+                  <div className="w-10 h-10 rounded-xl bg-[#FFF4F2] dark:bg-[#2B1719] text-[#E62117] dark:text-[#FF7770] flex items-center justify-center shrink-0 mt-0.5">
+                    <CategoryIcon name={category.iconName} className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h2
+                      id={`cat-heading-${category.id}`}
+                      className="text-xl font-bold text-[#20242B] dark:text-[#F3F5F8]"
+                    >
+                      {category.name}
+                    </h2>
+                    <p className="text-sm text-[#69717C] dark:text-[#9BA3B0] mt-0.5">
+                      {category.description}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2
-                    id={`cat-heading-${category.id}`}
-                    className="text-xl font-bold text-[#20242B] dark:text-[#F3F5F8]"
-                  >
-                    {category.name}
-                  </h2>
-                  <p className="text-sm text-[#69717C] dark:text-[#9BA3B0] mt-0.5">
-                    {category.description}
-                  </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {catTools.map((tool) => (
+                    <ToolCard key={tool.id} tool={tool} />
+                  ))}
                 </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {catTools.map((tool) => (
-                  <ToolCard key={tool.id} tool={tool} />
-                ))}
-              </div>
-            </section>
-          );
-        })}
+              </section>
+            );
+          })}
+        </div>
+
+        <div className="hidden xl:block sticky top-24">
+          <AdsterraBanner slot="160x300" mediaQuery="(min-width: 1280px)" />
+        </div>
+      </div>
+
+      {/* Mobile 320x50 Banner */}
+      <div className="md:hidden mt-10 flex justify-center">
+        <AdsterraBanner slot="320x50" mediaQuery="(max-width: 767px)" />
+      </div>
+
+      {/* Native Banner below category listings */}
+      <div className="mt-12">
+        <AdsterraNativeBanner />
       </div>
     </div>
   );

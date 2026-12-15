@@ -7,6 +7,7 @@ import { useSEO } from '../hooks/useSEO';
 import { ToolIcon } from './ToolIcon';
 import { ToolCard } from './ToolCard';
 import { FaqAccordion, type FaqEntry } from './FaqAccordion';
+import { AdsterraBanner, AdsterraNativeBanner } from './AdUnit';
 
 interface ToolPageLayoutProps {
   tool: ToolItem;
@@ -113,91 +114,116 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
         </div>
       </header>
 
-      {/* Interactive Calculator Workspace */}
-      <section aria-label={`${tool.name} Workspace`} className="mb-14">
+      {/* Interactive Calculator Workspace (Protected — No Ad Overlap) */}
+      <section aria-label={`${tool.name} Workspace`} className="mb-12">
         {children}
       </section>
 
-      {/* Educational Content Grid: Formula, Example, How to Use */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14">
-        <div className="lg:col-span-7 space-y-8">
-          {/* Formula Explanation */}
-          <div className="rounded-2xl bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-7">
-            <h2 className="text-lg font-bold text-[#20242B] dark:text-[#F3F5F8]">{formulaTitle}</h2>
-            <div className="mt-4 px-4 py-3.5 rounded-xl bg-[#FFF4F2] dark:bg-[#2B1719] font-mono text-sm font-semibold text-[#E62117] dark:text-[#FF7770] overflow-x-auto">
-              {formulaExpression}
-            </div>
-            <p className="mt-4 text-sm text-[#69717C] dark:text-[#9BA3B0] leading-relaxed">
-              {formulaExplanation}
-            </p>
-          </div>
+      {/* Mobile 320x50 Banner below calculator workspace */}
+      <div className="md:hidden mb-10 flex justify-center">
+        <AdsterraBanner slot="320x50" mediaQuery="(max-width: 767px)" />
+      </div>
 
-          {/* Example Calculation */}
-          <div className="rounded-2xl bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-7">
-            <h2 className="text-lg font-bold text-[#20242B] dark:text-[#F3F5F8]">
-              Example Calculation
-            </h2>
-            <div className="mt-4 space-y-4 text-sm">
-              <div>
-                <p className="font-semibold text-[#20242B] dark:text-[#F3F5F8] mb-1.5">Inputs</p>
-                <ul className="space-y-1 text-[#69717C] dark:text-[#9BA3B0]">
-                  {exampleCalculation.inputs.map((inp) => (
-                    <li key={inp} className="font-mono text-xs sm:text-sm">
-                      • {inp}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="font-semibold text-[#20242B] dark:text-[#F3F5F8] mb-1.5">Steps</p>
-                <ul className="space-y-1 text-[#69717C] dark:text-[#9BA3B0]">
-                  {exampleCalculation.steps.map((step) => (
-                    <li key={step} className="font-mono text-xs sm:text-sm">
-                      {step}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="pt-3 border-t border-[#E9EAEE] dark:border-[#242A36]">
-                <p className="font-semibold text-[#20242B] dark:text-[#F3F5F8]">
-                  Result:{' '}
-                  <span className="font-mono text-[#E62117] dark:text-[#FF7770]">
-                    {exampleCalculation.outcome}
-                  </span>
+      {/* Informational Guide + FAQs with Tall Desktop Sidebar (160x600) */}
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_176px] xl:gap-8 items-start mb-12">
+        <div className="min-w-0">
+          {/* Educational Content Grid: Formula, Example, How to Use */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
+            <div className="lg:col-span-7 space-y-8">
+              {/* Formula Explanation */}
+              <div className="rounded-2xl bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-7">
+                <h2 className="text-lg font-bold text-[#20242B] dark:text-[#F3F5F8]">{formulaTitle}</h2>
+                <div className="mt-4 px-4 py-3.5 rounded-xl bg-[#FFF4F2] dark:bg-[#2B1719] font-mono text-sm font-semibold text-[#E62117] dark:text-[#FF7770] overflow-x-auto">
+                  {formulaExpression}
+                </div>
+                <p className="mt-4 text-sm text-[#69717C] dark:text-[#9BA3B0] leading-relaxed">
+                  {formulaExplanation}
                 </p>
               </div>
+
+              {/* Example Calculation */}
+              <div className="rounded-2xl bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-7">
+                <h2 className="text-lg font-bold text-[#20242B] dark:text-[#F3F5F8]">
+                  Example Calculation
+                </h2>
+                <div className="mt-4 space-y-4 text-sm">
+                  <div>
+                    <p className="font-semibold text-[#20242B] dark:text-[#F3F5F8] mb-1.5">Inputs</p>
+                    <ul className="space-y-1 text-[#69717C] dark:text-[#9BA3B0]">
+                      {exampleCalculation.inputs.map((inp) => (
+                        <li key={inp} className="font-mono text-xs sm:text-sm">
+                          • {inp}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-[#20242B] dark:text-[#F3F5F8] mb-1.5">Steps</p>
+                    <ul className="space-y-1 text-[#69717C] dark:text-[#9BA3B0]">
+                      {exampleCalculation.steps.map((step) => (
+                        <li key={step} className="font-mono text-xs sm:text-sm">
+                          {step}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="pt-3 border-t border-[#E9EAEE] dark:border-[#242A36]">
+                    <p className="font-semibold text-[#20242B] dark:text-[#F3F5F8]">
+                      Result:{' '}
+                      <span className="font-mono text-[#E62117] dark:text-[#FF7770]">
+                        {exampleCalculation.outcome}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            {/* How to Use */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-[#F8F9FB] dark:bg-[#141820] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-7 h-full">
+                <h2 className="text-lg font-bold text-[#20242B] dark:text-[#F3F5F8]">How to Use</h2>
+                <ol className="mt-5 space-y-4">
+                  {howToUse.map((step, index) => (
+                    <li key={step} className="flex items-start gap-3.5 text-sm">
+                      <span className="w-6 h-6 rounded-lg bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#2A3140] text-xs font-mono font-bold text-[#E62117] dark:text-[#FF7770] flex items-center justify-center shrink-0 mt-0.5">
+                        {index + 1}
+                      </span>
+                      <span className="text-[#69717C] dark:text-[#9BA3B0] leading-relaxed">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          {/* 300x250 Banner between Educational Guide and FAQs */}
+          <div className="my-10 flex justify-center">
+            <AdsterraBanner slot="300x250" />
           </div>
+
+          {/* FAQs */}
+          <section aria-labelledby="tool-faq-heading">
+            <h2
+              id="tool-faq-heading"
+              className="text-xl sm:text-2xl font-bold tracking-tight text-[#20242B] dark:text-[#F3F5F8] mb-5"
+            >
+              Frequently Asked Questions
+            </h2>
+            <FaqAccordion items={faqs} />
+          </section>
         </div>
 
-        {/* How to Use */}
-        <div className="lg:col-span-5">
-          <div className="rounded-2xl bg-[#F8F9FB] dark:bg-[#141820] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-7 h-full">
-            <h2 className="text-lg font-bold text-[#20242B] dark:text-[#F3F5F8]">How to Use</h2>
-            <ol className="mt-5 space-y-4">
-              {howToUse.map((step, index) => (
-                <li key={step} className="flex items-start gap-3.5 text-sm">
-                  <span className="w-6 h-6 rounded-lg bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#2A3140] text-xs font-mono font-bold text-[#E62117] dark:text-[#FF7770] flex items-center justify-center shrink-0 mt-0.5">
-                    {index + 1}
-                  </span>
-                  <span className="text-[#69717C] dark:text-[#9BA3B0] leading-relaxed">{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        {/* Desktop-only Tall Sidebar (160x600) alongside ample guide + FAQ height */}
+        <div className="hidden xl:block sticky top-24">
+          <AdsterraBanner slot="160x600" mediaQuery="(min-width: 1280px)" />
         </div>
-      </section>
+      </div>
 
-      {/* FAQs */}
-      <section aria-labelledby="tool-faq-heading" className="mb-14">
-        <h2
-          id="tool-faq-heading"
-          className="text-xl sm:text-2xl font-bold tracking-tight text-[#20242B] dark:text-[#F3F5F8] mb-5"
-        >
-          Frequently Asked Questions
-        </h2>
-        <FaqAccordion items={faqs} />
-      </section>
+      {/* Native Banner between informational FAQs and Related Tools */}
+      <div className="mb-14">
+        <AdsterraNativeBanner />
+      </div>
 
       {/* Related Tools */}
       {relatedTools.length > 0 && (

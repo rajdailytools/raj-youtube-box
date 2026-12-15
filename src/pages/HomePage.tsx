@@ -15,6 +15,7 @@ import { CreatorDashboardPreview } from '../components/CreatorDashboardPreview';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_CONFIG } from '../config/site';
+import { AdsterraBanner, AdsterraNativeBanner } from '../components/AdUnit';
 
 const POPULAR_TOOL_IDS = [
   'earnings',
@@ -152,6 +153,11 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Mobile 320x50 Banner between Hero and Tools Directory */}
+      <div className="md:hidden py-5 px-4 flex justify-center border-t border-[#E9EAEE] dark:border-[#242A36]">
+        <AdsterraBanner slot="320x50" mediaQuery="(max-width: 767px)" />
+      </div>
 
       {/* INSTANT SEARCH + ALL 10 TOOLS GRID */}
       <section
@@ -328,6 +334,9 @@ export const HomePage: React.FC = () => {
               );
             })}
           </div>
+          <div className="mt-12 flex justify-center">
+            <AdsterraBanner slot="300x250" />
+          </div>
         </div>
       </section>
 
@@ -370,21 +379,34 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* FAQ SECTION */}
+      {/* NATIVE BANNER BETWEEN INFORMATIONAL SECTIONS */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <AdsterraNativeBanner />
+      </div>
+
+      {/* FAQ SECTION WITH DESKTOP SIDEBAR (160x300) */}
       <section aria-labelledby="home-faq-heading" className="py-16 sm:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <p className="text-xs font-semibold text-[#E62117] dark:text-[#FF7770] mb-2">
-              Common Questions
-            </p>
-            <h2
-              id="home-faq-heading"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#20242B] dark:text-[#F3F5F8]"
-            >
-              Frequently Asked Questions
-            </h2>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_176px] xl:gap-10 items-start">
+            <div className="min-w-0">
+              <div className="mb-8">
+                <p className="text-xs font-semibold text-[#E62117] dark:text-[#FF7770] mb-2">
+                  Common Questions
+                </p>
+                <h2
+                  id="home-faq-heading"
+                  className="text-2xl sm:text-3xl font-bold tracking-tight text-[#20242B] dark:text-[#F3F5F8]"
+                >
+                  Frequently Asked Questions
+                </h2>
+              </div>
+              <FaqAccordion items={HOMEPAGE_FAQS} />
+            </div>
+
+            <div className="hidden xl:block sticky top-24 pt-12">
+              <AdsterraBanner slot="160x300" mediaQuery="(min-width: 1280px)" />
+            </div>
           </div>
-          <FaqAccordion items={HOMEPAGE_FAQS} />
         </div>
       </section>
     </div>

@@ -4,6 +4,7 @@ import { ChevronRight, Search, X } from 'lucide-react';
 import { CATEGORIES, TOOLS, searchTools, type CategoryId } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 import { useSEO } from '../hooks/useSEO';
+import { AdsterraBanner, AdsterraNativeBanner } from '../components/AdUnit';
 
 export const AllToolsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -134,33 +135,52 @@ export const AllToolsPage: React.FC = () => {
         })}
       </div>
 
-      {results.length === 0 ? (
-        <div className="rounded-2xl bg-[#F8F9FB] dark:bg-[#141820] border border-[#E9EAEE] dark:border-[#242A36] p-12 text-center">
-          <p className="text-base font-semibold text-[#20242B] dark:text-[#F3F5F8]">
-            No matching tools found
-          </p>
-          <p className="mt-1.5 text-sm text-[#69717C] dark:text-[#9BA3B0]">
-            Try searching for earnings, watch time, thumbnail, duration, upload schedule, or file
-            size.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              handleQueryChange('');
-              setSelectedCategory('all');
-            }}
-            className="mt-4 px-4 py-2 rounded-xl bg-[#E62117] text-white text-xs font-semibold hover:bg-[#CC1B12]"
-          >
-            Show All 10 Tools
-          </button>
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_176px] xl:gap-8 items-start">
+        <div className="min-w-0">
+          {results.length === 0 ? (
+            <div className="rounded-2xl bg-[#F8F9FB] dark:bg-[#141820] border border-[#E9EAEE] dark:border-[#242A36] p-12 text-center">
+              <p className="text-base font-semibold text-[#20242B] dark:text-[#F3F5F8]">
+                No matching tools found
+              </p>
+              <p className="mt-1.5 text-sm text-[#69717C] dark:text-[#9BA3B0]">
+                Try searching for earnings, watch time, thumbnail, duration, upload schedule, or file
+                size.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  handleQueryChange('');
+                  setSelectedCategory('all');
+                }}
+                className="mt-4 px-4 py-2 rounded-xl bg-[#E62117] text-white text-xs font-semibold hover:bg-[#CC1B12]"
+              >
+                Show All 10 Tools
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {results.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} />
+              ))}
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {results.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
-          ))}
+
+        {/* Desktop Sidebar 160x300 */}
+        <div className="hidden xl:block sticky top-24">
+          <AdsterraBanner slot="160x300" mediaQuery="(min-width: 1280px)" />
         </div>
-      )}
+      </div>
+
+      {/* Mobile 320x50 Banner below tools directory */}
+      <div className="md:hidden mt-10 flex justify-center">
+        <AdsterraBanner slot="320x50" mediaQuery="(max-width: 767px)" />
+      </div>
+
+      {/* Native Banner below directory */}
+      <div className="mt-12">
+        <AdsterraNativeBanner />
+      </div>
     </div>
   );
 };
