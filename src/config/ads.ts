@@ -57,3 +57,30 @@ export const ADSTERRA_NATIVE = {
   scriptSrc: 'https://bicea.org/21/f2b94abe4fe41a164bc97d431977f1d5',
   containerId: 'container-f2b94abe4fe41a164bc97d431977f1d5',
 } as const;
+
+/**
+ * Exact Monetag script configurations (In-Page Push & Vignette).
+ * Zone IDs and script URLs are preserved verbatim.
+ */
+export const MONETAG_SCRIPTS = {
+  inPagePush: {
+    id: 'monetag-in-page-push',
+    zone: '12501098',
+    src: 'https://nap5k.com/tag.min.js',
+  },
+  vignette: {
+    id: 'monetag-vignette',
+    zone: '12501106',
+    src: 'https://n6wxm.com/vignette.min.js',
+  },
+} as const;
+
+/**
+ * Exact HilltopAds ad script configuration.
+ * URL, settings, async, and referrerPolicy are preserved verbatim.
+ */
+export const HILLTOPADS_SCRIPT = {
+  id: 'hilltopads-main-script',
+  src: '//puzzled-society.com/bjXvV.sBdHGxlv0rYqWZci/IeHm/9huPZNUVl-k/PhTFcX3nMWzWU/zRMHDpkmt/NEzScEzsNnTpMxxjM/wK',
+  referrerPolicy: 'no-referrer-when-downgrade' as ReferrerPolicy,
+} as const;

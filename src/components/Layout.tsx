@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { SearchModal } from './SearchModal';
+import { GlobalAdScripts } from './GlobalAdScripts';
 import { useTheme } from '../hooks/useTheme';
 
 interface LayoutProps {
@@ -46,6 +47,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       <main className="flex-1">{children}</main>
       <Footer />
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      <GlobalAdScripts />
     </div>
   );
 };
