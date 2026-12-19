@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AlertCircle, Calculator, Info, RotateCcw } from 'lucide-react';
 import { ToolPageLayout } from '../components/ToolPageLayout';
 import { CopyButton } from '../components/CopyButton';
@@ -15,11 +16,19 @@ const DEFAULT_DAILY_VIEWS = '10000';
 const DEFAULT_RPM = '3.50';
 const DEFAULT_CURRENCY = 'USD';
 
+function getValidCurrency(param: string | null): string {
+  if (!param) return DEFAULT_CURRENCY;
+  const upper = param.toUpperCase();
+  return CURRENCIES.some((c) => c.code === upper) ? upper : DEFAULT_CURRENCY;
+}
+
 export const EarningsCalculatorPage: React.FC = () => {
   const tool = getToolById('earnings')!;
+  const [searchParams] = useSearchParams();
+  const initialCurrency = getValidCurrency(searchParams.get('currency'));
   const [dailyViews, setDailyViews] = useState(DEFAULT_DAILY_VIEWS);
   const [rpm, setRpm] = useState(DEFAULT_RPM);
-  const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
+  const [currency, setCurrency] = useState(initialCurrency);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<EarningsResult | null>(
     () => calculateEarnings(Number(DEFAULT_DAILY_VIEWS), Number(DEFAULT_RPM)).result || null

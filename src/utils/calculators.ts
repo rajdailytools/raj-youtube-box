@@ -12,6 +12,8 @@ export const CURRENCIES: CurrencyOption[] = [
   { code: 'INR', symbol: '₹', name: 'Indian Rupee', locale: 'en-IN' },
   { code: 'CAD', symbol: 'CA$', name: 'Canadian Dollar', locale: 'en-CA' },
   { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', locale: 'en-AU' },
+  { code: 'AED', symbol: 'AED ', name: 'UAE Dirham', locale: 'en-AE' },
+  { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar', locale: 'en-SG' },
   { code: 'JPY', symbol: '¥', name: 'Japanese Yen', locale: 'ja-JP' },
 ];
 

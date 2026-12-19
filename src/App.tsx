@@ -3,6 +3,7 @@ import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
+import { CountryPage } from './pages/CountryPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
@@ -10,7 +11,7 @@ import { TermsPage } from './pages/TermsPage';
 import { DisclaimerPage } from './pages/DisclaimerPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-// All 10 functional YouTube creator tools
+// Existing 10 functional YouTube creator tools
 import { EarningsCalculatorPage } from './tools/EarningsCalculatorPage';
 import { WatchTimeCalculatorPage } from './tools/WatchTimeCalculatorPage';
 import { MonetizationCalculatorPage } from './tools/MonetizationCalculatorPage';
@@ -22,6 +23,20 @@ import { SubscriberGrowthCalculatorPage } from './tools/SubscriberGrowthCalculat
 import { VideoFileSizeEstimatorPage } from './tools/VideoFileSizeEstimatorPage';
 import { RevenueGoalCalculatorPage } from './tools/RevenueGoalCalculatorPage';
 
+// 12 new international YouTube creator tools
+import { TitleGeneratorPage } from './tools/TitleGeneratorPage';
+import { DescriptionGeneratorPage } from './tools/DescriptionGeneratorPage';
+import { TagGeneratorPage } from './tools/TagGeneratorPage';
+import { HashtagGeneratorPage } from './tools/HashtagGeneratorPage';
+import { ChapterGeneratorPage } from './tools/ChapterGeneratorPage';
+import { ThumbnailPreviewPage } from './tools/ThumbnailPreviewPage';
+import { AspectRatioCalculatorPage } from './tools/AspectRatioCalculatorPage';
+import { UploadTimeCalculatorPage } from './tools/UploadTimeCalculatorPage';
+import { RpmCpmCalculatorPage } from './tools/RpmCpmCalculatorPage';
+import { ShortsDurationPlannerPage } from './tools/ShortsDurationPlannerPage';
+import { AbTitleComparisonPage } from './tools/AbTitleComparisonPage';
+import { VideoIdeaGeneratorPage } from './tools/VideoIdeaGeneratorPage';
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -31,8 +46,9 @@ export default function App() {
           <Route path="/tools" element={<AllToolsPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/categories/:slug" element={<CategoriesPage />} />
+          <Route path="/country/:slug" element={<CountryPage />} />
 
-          {/* All 10 Dedicated Tool Routes */}
+          {/* Existing 10 Dedicated Tool Routes */}
           <Route path="/tools/youtube-earnings-calculator" element={<EarningsCalculatorPage />} />
           <Route path="/tools/youtube-watch-time-calculator" element={<WatchTimeCalculatorPage />} />
           <Route
@@ -67,6 +83,32 @@ export default function App() {
             path="/tools/youtube-revenue-goal-calculator"
             element={<RevenueGoalCalculatorPage />}
           />
+
+          {/* 12 New International Tool Routes */}
+          <Route path="/tools/youtube-title-generator" element={<TitleGeneratorPage />} />
+          <Route path="/tools/youtube-description-generator" element={<DescriptionGeneratorPage />} />
+          <Route path="/tools/youtube-tag-generator" element={<TagGeneratorPage />} />
+          <Route path="/tools/youtube-hashtag-generator" element={<HashtagGeneratorPage />} />
+          <Route
+            path="/tools/youtube-chapter-timestamp-generator"
+            element={<ChapterGeneratorPage />}
+          />
+          <Route path="/tools/youtube-thumbnail-preview-tool" element={<ThumbnailPreviewPage />} />
+          <Route
+            path="/tools/youtube-aspect-ratio-calculator"
+            element={<AspectRatioCalculatorPage />}
+          />
+          <Route path="/tools/video-upload-time-calculator" element={<UploadTimeCalculatorPage />} />
+          <Route path="/tools/youtube-rpm-cpm-calculator" element={<RpmCpmCalculatorPage />} />
+          <Route
+            path="/tools/youtube-shorts-duration-planner"
+            element={<ShortsDurationPlannerPage />}
+          />
+          <Route
+            path="/tools/youtube-ab-title-comparison-tool"
+            element={<AbTitleComparisonPage />}
+          />
+          <Route path="/tools/youtube-video-idea-generator" element={<VideoIdeaGeneratorPage />} />
 
           {/* Platform & Legal Pages */}
           <Route path="/about" element={<AboutPage />} />

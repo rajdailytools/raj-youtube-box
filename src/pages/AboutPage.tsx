@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_CONFIG } from '../config/site';
+import { TOOLS } from '../data/tools';
 import { AdsterraBanner, AdsterraNativeBanner } from '../components/AdUnit';
 
 export const AboutPage: React.FC = () => {
   useSEO({
-    title: 'About RajYouTubeBox & Founder Raj Singh',
+    title: 'About RajYouTubeBox & Founder Raj Singh Sengar',
     description:
-      'Learn about RajYouTubeBox, our mission and vision, and founder Raj Singh, creator of the RajToolBox Network.',
+      'Learn about RajYouTubeBox, our mission and vision, and founder Raj Singh Sengar, creator of the RajToolBox Network.',
     path: '/about',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -99,11 +100,13 @@ export const AboutPage: React.FC = () => {
           id="founder-heading"
           className="text-2xl font-bold text-[#20242B] dark:text-[#F3F5F8]"
         >
-          Raj Singh
+          Raj Singh Sengar
         </h2>
         <div className="mt-4 space-y-4 text-[15px] text-[#69717C] dark:text-[#9BA3B0] leading-relaxed max-w-3xl">
           <p>
-            <strong className="font-semibold text-[#20242B] dark:text-[#F3F5F8]">Raj Singh</strong>{' '}
+            <strong className="font-semibold text-[#20242B] dark:text-[#F3F5F8]">
+              Raj Singh Sengar
+            </strong>{' '}
             is the founder of RajYouTubeBox and creator of the{' '}
             <strong className="font-semibold text-[#20242B] dark:text-[#F3F5F8]">
               RajToolBox Network
@@ -145,7 +148,7 @@ export const AboutPage: React.FC = () => {
           to="/tools"
           className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#E62117] hover:bg-[#CC1B12] text-white text-sm font-semibold transition-colors whitespace-nowrap self-start sm:self-center"
         >
-          <span>Explore All 10 Tools</span>
+          <span>Explore All {TOOLS.length} Tools</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </section>

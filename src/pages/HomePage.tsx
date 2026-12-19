@@ -1,28 +1,36 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Search, X } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   CATEGORIES,
   HOMEPAGE_FAQS,
   TOOLS,
-  searchTools,
-  type CategoryId,
+  filterAndSortTools,
+  getFeaturedTools,
+  getRecentlyAddedTools,
 } from '../data/tools';
+import { getCountryBySlug } from '../data/countries';
+import { useCountryPreference } from '../hooks/useCountryPreference';
 import { HeroIllustration } from '../components/HeroIllustration';
 import { ToolCard } from '../components/ToolCard';
 import { CategoryIcon, ToolIcon } from '../components/ToolIcon';
 import { CreatorDashboardPreview } from '../components/CreatorDashboardPreview';
 import { FaqAccordion } from '../components/FaqAccordion';
+import { CountryGrid } from '../components/CountryGrid';
+import {
+  ToolDiscoveryFilterBar,
+  type DiscoveryFilterState,
+} from '../components/ToolDiscoveryFilterBar';
 import { useSEO } from '../hooks/useSEO';
 import { SITE_CONFIG } from '../config/site';
 import { AdsterraBanner, AdsterraNativeBanner } from '../components/AdUnit';
 
 const POPULAR_TOOL_IDS = [
+  'title-generator',
   'earnings',
   'watch-time',
-  'thumbnail-checker',
-  'video-duration',
-  'upload-schedule',
+  'thumbnail-preview',
+  'tag-generator',
 ];
 
 const WHY_ITEMS = [
@@ -30,7 +38,7 @@ const WHY_ITEMS = [
     number: '01',
     title: 'Free creator utilities',
     description:
-      'Every calculator and workflow planner on RajYouTubeBox is free to access with no paywalls or subscriptions.',
+      'Every calculator, generator, and workflow planner on RajYouTubeBox is free to access with no paywalls or subscriptions.',
   },
   {
     number: '02',
@@ -65,8 +73,17 @@ const WHY_ITEMS = [
 ];
 
 export const HomePage: React.FC = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
+  const { preferredCountry, remember, setPreferredCountry, toggleRemember, clearPreference } =
+    useCountryPreference();
+
+  const [filters, setFilters] = useState<DiscoveryFilterState>(() => ({
+    query: '',
+    country: remember ? preferredCountry : 'all',
+    filterCategory: 'all',
+    toolType: 'all',
+    contentType: 'all',
+    sort: 'relevant',
+  }));
 
   useSEO({
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
@@ -83,62 +100,88 @@ export const HomePage: React.FC = () => {
     []
   );
 
-  const filteredTools = useMemo(
-    () => searchTools(searchQuery, selectedCategory),
-    [searchQuery, selectedCategory]
+  const featuredTools = useMemo(() => getFeaturedTools().slice(0, 6), []);
+  const recentlyAddedTools = useMemo(() => getRecentlyAddedTools(6), []);
+
+  const filteredTools = useMemo(() => filterAndSortTools(filters), [filters]);
+  const activeCountry = useMemo(
+    () => (filters.country !== 'all' ? getCountryBySlug(filters.country) : undefined),
+    [filters.country]
   );
+
+  const handleFilterChange = (next: Partial<DiscoveryFilterState>) => {
+    setFilters((prev) => ({ ...prev, ...next }));
+    if (next.country !== undefined) {
+      setPreferredCountry(next.country);
+    }
+  };
+
+  const handleClearAll = () => {
+    setFilters({
+      query: '',
+      country: 'all',
+      filterCategory: 'all',
+      toolType: 'all',
+      contentType: 'all',
+      sort: 'relevant',
+    });
+  };
 
   return (
     <div>
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#0E1116] pt-10 pb-14 sm:pt-14 sm:pb-20">
+      <section className="relative overflow-hidden bg-white dark:bg-[#0B0B0F] pt-10 pb-14 sm:pt-14 sm:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Hero Copy */}
             <div className="lg:col-span-6 space-y-6">
-              <p className="text-sm font-semibold text-[#E62117] dark:text-[#FF7770]">
-                RajYouTubeBox — Smart Tools for YouTube Creators
+              <p className="text-sm font-semibold text-[#FF0033] dark:text-[#FF4D6A]">
+                RajYouTubeBox — International YouTube Creator Toolkit
               </p>
 
-              <h1 className="text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.1] text-[#20242B] dark:text-[#F3F5F8]">
-                Create Better Videos. Grow Smarter.
+              <h1 className="text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.1] text-[#171717] dark:text-[#F5F5F5]">
+                Free YouTube Tools for Creators
               </h1>
 
-              <p className="text-base sm:text-[17px] text-[#69717C] dark:text-[#9BA3B0] leading-relaxed max-w-xl">
-                Explore free YouTube tools for video creators, channel owners and digital marketers.
-                Calculate video metrics, plan content, optimize your workflow and make smarter
-                creator decisions.
+              <p className="text-base sm:text-[17px] text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed max-w-xl">
+                Explore {TOOLS.length} free browser utilities for YouTube creators, channel owners,
+                editors, and digital marketers across 10 countries. Calculate earnings, optimize
+                titles &amp; tags, preview thumbnails, and plan uploads cleanly.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
                   to="/tools"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#E62117] hover:bg-[#CC1B12] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF0033] hover:bg-[#B91C1C] text-white text-sm font-semibold transition-colors whitespace-nowrap"
                 >
-                  <span>Explore All Tools</span>
+                  <span>Explore All {TOOLS.length} Tools</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
-                  href="#categories-section"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-[#E9EAEE] dark:border-[#2A3140] bg-white dark:bg-[#1A1F29] text-[#20242B] dark:text-[#F3F5F8] hover:border-[#E62117]/50 text-sm font-semibold transition-colors whitespace-nowrap"
+                  href="#countries"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-[#E5E7EB] dark:border-[#262626] bg-white dark:bg-[#171717] text-[#171717] dark:text-[#F5F5F5] hover:border-[#FF0033]/50 text-sm font-semibold transition-colors whitespace-nowrap"
                 >
-                  <span>Browse Categories</span>
+                  <span>Browse 10 Countries</span>
                 </a>
               </div>
 
               {/* Popular Tools Quick Shortcuts */}
-              <div className="pt-4 border-t border-[#E9EAEE] dark:border-[#242A36]">
-                <p className="text-xs font-semibold text-[#69717C] dark:text-[#9BA3B0] mb-3">
+              <div className="pt-4 border-t border-[#E5E7EB] dark:border-[#262626]">
+                <p className="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF] mb-3">
                   Popular Shortcuts
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {popularShortcuts.map((tool) => (
                     <Link
                       key={tool.id}
-                      to={tool.path}
-                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F8F9FB] dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#242A36] text-xs font-medium text-[#20242B] dark:text-[#F3F5F8] hover:border-[#FF7770] hover:bg-[#FFF4F2] dark:hover:bg-[#2B1719] hover:text-[#E62117] dark:hover:text-[#FF7770] transition-colors whitespace-nowrap"
+                      to={
+                        activeCountry && ['earnings', 'revenue-goal', 'rpm-cpm'].includes(tool.id)
+                          ? `${tool.path}?currency=${activeCountry.currency}`
+                          : tool.path
+                      }
+                      className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#F5F5F5] dark:bg-[#171717] border border-[#E5E7EB] dark:border-[#262626] text-xs font-medium text-[#171717] dark:text-[#F5F5F5] hover:border-[#FF0033] hover:bg-[#FFF4F2] dark:hover:bg-[#2B1719] hover:text-[#FF0033] dark:hover:text-[#FF4D6A] transition-colors whitespace-nowrap"
                     >
-                      <ToolIcon name={tool.iconName} className="w-3.5 h-3.5 text-[#E62117] dark:text-[#FF7770]" />
+                      <ToolIcon name={tool.iconName} className="w-3.5 h-3.5 text-[#FF0033] dark:text-[#FF4D6A]" />
                       <span>{tool.shortName}</span>
                     </Link>
                   ))}
@@ -154,128 +197,150 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Mobile 320x50 Banner between Hero and Tools Directory */}
-      <div className="md:hidden py-5 px-4 flex justify-center border-t border-[#E9EAEE] dark:border-[#242A36]">
+      {/* Mobile 320x50 Banner between Hero and Country Selector */}
+      <div className="md:hidden py-5 px-4 flex justify-center border-t border-[#E5E7EB] dark:border-[#262626]">
         <AdsterraBanner slot="320x50" mediaQuery="(max-width: 767px)" />
       </div>
 
-      {/* INSTANT SEARCH + ALL 10 TOOLS GRID */}
+      {/* 10-COUNTRY INTERNATIONAL SELECTOR (VISIBLE ON HOMEPAGE) */}
+      <CountryGrid
+        selectedCountry={filters.country}
+        remember={remember}
+        onToggleRemember={() => toggleRemember()}
+        onSelectCountry={(slug) => setPreferredCountry(slug)}
+        onResetCountry={() => {
+          clearPreference();
+          handleFilterChange({ country: 'all' });
+        }}
+      />
+
+      {/* FEATURED TOOLS ROW */}
+      {featuredTools.length > 0 && (
+        <section
+          aria-labelledby="featured-tools-heading"
+          className="py-14 sm:py-16 border-b border-[#E5E7EB] dark:border-[#262626]"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+              <div>
+                <p className="text-xs font-semibold text-[#FF0033] dark:text-[#FF4D6A] mb-1.5">
+                  Most Used Creator Utilities
+                </p>
+                <h2
+                  id="featured-tools-heading"
+                  className="text-2xl sm:text-3xl font-bold tracking-tight text-[#171717] dark:text-[#F5F5F5]"
+                >
+                  Featured YouTube Tools
+                </h2>
+              </div>
+              <a
+                href="#tools-directory"
+                className="text-sm font-semibold text-[#FF0033] dark:text-[#FF4D6A] hover:underline whitespace-nowrap"
+              >
+                Jump to full directory ↓
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {featuredTools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} currency={activeCountry?.currency} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ADVANCED SEARCH + COMBINED FILTERS + ALL 22 TOOLS DIRECTORY */}
       <section
         id="tools-directory"
         aria-labelledby="tools-directory-heading"
-        className="py-16 sm:py-20 border-t border-[#E9EAEE] dark:border-[#242A36]"
+        className="py-16 sm:py-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-            <div>
-              <p className="text-xs font-semibold text-[#E62117] dark:text-[#FF7770] mb-2">
-                Creator Toolkit · 10 Free Utilities
-              </p>
-              <h2
-                id="tools-directory-heading"
-                className="text-2xl sm:text-3xl font-bold tracking-tight text-[#20242B] dark:text-[#F3F5F8]"
-              >
-                All YouTube Creator Tools
-              </h2>
-            </div>
-
-            {/* Instant Search Input */}
-            <div className="w-full lg:max-w-md relative">
-              <label htmlFor="homepage-tool-search" className="sr-only">
-                Search YouTube tools
-              </label>
-              <Search className="w-4.5 h-4.5 text-[#69717C] dark:text-[#9BA3B0] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                id="homepage-tool-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by tool name, category, keyword, or task..."
-                className="w-full h-12 pl-11 pr-10 rounded-xl bg-[#F8F9FB] dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#2A3140] text-sm text-[#20242B] dark:text-[#F3F5F8] placeholder:text-[#69717C] dark:placeholder:text-[#8E96A4] focus:bg-white dark:focus:bg-[#1F2532] focus:border-[#E62117] focus:outline-none transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  aria-label="Clear search query"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#69717C] hover:text-[#20242B] dark:hover:text-white"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
+          <div className="mb-8">
+            <p className="text-xs font-semibold text-[#FF0033] dark:text-[#FF4D6A] mb-2">
+              Creator Toolkit · {TOOLS.length} Free Published Utilities
+            </p>
+            <h2
+              id="tools-directory-heading"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-[#171717] dark:text-[#F5F5F5]"
+            >
+              All YouTube Creator Tools
+            </h2>
           </div>
 
-          {/* Interactive Category Filter Bar */}
-          <div
-            role="tablist"
-            aria-label="Filter tools by category"
-            className="flex flex-wrap items-center gap-2 mb-8"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedCategory === 'all'}
-              onClick={() => setSelectedCategory('all')}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap ${
-                selectedCategory === 'all'
-                  ? 'bg-[#20242B] dark:bg-[#F3F5F8] text-white dark:text-[#0E1116]'
-                  : 'bg-[#F8F9FB] dark:bg-[#1A1F29] text-[#69717C] dark:text-[#9BA3B0] border border-[#E9EAEE] dark:border-[#2A3140] hover:text-[#20242B] dark:hover:text-[#F3F5F8]'
-              }`}
-            >
-              All Tools ({TOOLS.length})
-            </button>
-            {CATEGORIES.map((cat) => {
-              const count = TOOLS.filter((t) => t.category === cat.id).length;
-              const active = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap ${
-                    active
-                      ? 'bg-[#E62117] text-white'
-                      : 'bg-[#F8F9FB] dark:bg-[#1A1F29] text-[#69717C] dark:text-[#9BA3B0] border border-[#E9EAEE] dark:border-[#2A3140] hover:text-[#20242B] dark:hover:text-[#F3F5F8]'
-                  }`}
-                >
-                  {cat.name} ({count})
-                </button>
-              );
-            })}
+          <div className="mb-8">
+            <ToolDiscoveryFilterBar
+              filters={filters}
+              resultCount={filteredTools.length}
+              totalCount={TOOLS.length}
+              onChange={handleFilterChange}
+              onClearAll={handleClearAll}
+              rememberCountry={remember}
+              onToggleRememberCountry={() => toggleRemember()}
+            />
           </div>
 
           {/* Tools Grid */}
           {filteredTools.length === 0 ? (
-            <div className="rounded-2xl border border-[#E9EAEE] dark:border-[#242A36] bg-[#F8F9FB] dark:bg-[#141820] p-10 text-center">
-              <p className="text-base font-semibold text-[#20242B] dark:text-[#F3F5F8]">
-                No tools found matching your filter.
+            <div className="rounded-2xl border border-[#E5E7EB] dark:border-[#262626] bg-[#F5F5F5] dark:bg-[#171717] p-10 text-center">
+              <p className="text-base font-semibold text-[#171717] dark:text-[#F5F5F5]">
+                No tools found matching your filters.
               </p>
-              <p className="mt-1.5 text-sm text-[#69717C] dark:text-[#9BA3B0]">
-                Try clearing your search term or switching back to All Tools.
+              <p className="mt-1.5 text-sm text-[#6B7280] dark:text-[#9CA3AF]">
+                Try clearing your search term or relaxing one of the selected filters.
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedCategory('all');
-                }}
-                className="mt-4 px-4 py-2 rounded-xl bg-[#E62117] text-white text-xs font-semibold hover:bg-[#CC1B12] transition-colors"
+                onClick={handleClearAll}
+                className="mt-4 px-4 py-2 rounded-xl bg-[#FF0033] text-white text-xs font-semibold hover:bg-[#B91C1C] transition-colors"
               >
-                Reset Search &amp; Filters
+                Clear All Filters
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredTools.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} />
+                <ToolCard key={tool.id} tool={tool} currency={activeCountry?.currency} />
               ))}
             </div>
           )}
         </div>
       </section>
+
+      {/* RECENTLY ADDED TOOLS */}
+      {recentlyAddedTools.length > 0 && (
+        <section
+          aria-labelledby="recent-tools-heading"
+          className="py-14 sm:py-16 bg-[#F5F5F5]/60 dark:bg-[#111116] border-y border-[#E5E7EB] dark:border-[#262626]"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+              <div>
+                <p className="text-xs font-semibold text-[#FF0033] dark:text-[#FF4D6A] mb-1.5">
+                  Latest Additions
+                </p>
+                <h2
+                  id="recent-tools-heading"
+                  className="text-2xl sm:text-3xl font-bold tracking-tight text-[#171717] dark:text-[#F5F5F5]"
+                >
+                  Recently Added Tools
+                </h2>
+              </div>
+              <Link
+                to="/tools"
+                className="text-sm font-semibold text-[#FF0033] dark:text-[#FF4D6A] hover:underline whitespace-nowrap"
+              >
+                Browse all {TOOLS.length} tools →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {recentlyAddedTools.map((tool) => (
+                <ToolCard key={tool.id} tool={tool} currency={activeCountry?.currency} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FEATURED CREATOR DASHBOARD PREVIEW (DEMO DATA) */}
       <CreatorDashboardPreview />

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
+import { TOOLS } from '../data/tools';
 
 export const NotFoundPage: React.FC = () => {
   useSEO({
@@ -17,8 +18,8 @@ export const NotFoundPage: React.FC = () => {
         Page not found
       </h1>
       <p className="mt-3 text-sm sm:text-base text-[#69717C] dark:text-[#9BA3B0]">
-        The page you are looking for does not exist or may have moved. Browse all 10 free YouTube
-        creator tools below.
+        The page you are looking for does not exist or may have moved. Browse all {TOOLS.length} free
+        YouTube creator tools below.
       </p>
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <Link

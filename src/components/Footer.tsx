@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
 import { CATEGORIES, TOOLS } from '../data/tools';
+import { COUNTRIES } from '../data/countries';
 import { SITE_CONFIG } from '../config/site';
 
 export const Footer: React.FC = () => {
@@ -74,7 +75,7 @@ export const Footer: React.FC = () => {
                   to="/tools"
                   className="text-[#69717C] dark:text-[#9BA3B0] hover:text-[#E62117] dark:hover:text-[#FF7770] transition-colors"
                 >
-                  All 10 Tools
+                  All {TOOLS.length} Tools
                 </Link>
               </li>
               <li>
@@ -121,8 +122,26 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* 10 Supported Country Pages */}
+        <div className="mt-10 pt-6 border-t border-[#E5E7EB] dark:border-[#262626]">
+          <p className="text-xs font-semibold text-[#171717] dark:text-[#F5F5F5] mb-3">
+            Explore by Country
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+            {COUNTRIES.map((country) => (
+              <Link
+                key={country.slug}
+                to={country.path}
+                className="text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#FF0033] dark:hover:text-[#FF4D6A] transition-colors whitespace-nowrap"
+              >
+                {country.flag} {country.shortName}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Bottom Copyright & Founder Credit */}
-        <div className="mt-12 pt-8 border-t border-[#E9EAEE] dark:border-[#242A36] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#69717C] dark:text-[#9BA3B0]">
+        <div className="mt-8 pt-6 border-t border-[#E9EAEE] dark:border-[#242A36] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#69717C] dark:text-[#9BA3B0]">
           <p>
             © {currentYear} {SITE_CONFIG.name}. All rights reserved. Part of the{' '}
             <span className="font-medium text-[#20242B] dark:text-[#F3F5F8]">

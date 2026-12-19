@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import type { ToolItem } from '../data/tools';
-import { getRelatedTools } from '../data/tools';
+import { TOOLS, getRelatedTools } from '../data/tools';
 import { useSEO } from '../hooks/useSEO';
 import { ToolIcon } from './ToolIcon';
 import { ToolCard } from './ToolCard';
@@ -239,7 +239,7 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
               to="/tools"
               className="text-sm font-semibold text-[#E62117] dark:text-[#FF7770] hover:underline whitespace-nowrap"
             >
-              View all 10 tools
+              View all {TOOLS.length} tools
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
