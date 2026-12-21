@@ -95,15 +95,15 @@ export const AdsterraBanner: React.FC<AdsterraBannerProps> = ({
       aria-label={`${label} ${config.width}x${config.height}`}
       data-ad-network="adsterra"
       data-ad-slot={config.slot}
-      className={`flex flex-col items-center justify-center ${className}`}
+      className={`w-full max-w-full flex flex-col items-center justify-center ${className}`}
     >
       <span className="mb-1.5 text-[10px] font-medium tracking-wide text-[#69717C]/80 dark:text-[#9BA3B0]/70 select-none">
         {label}
       </span>
       <div
-        className="overflow-hidden rounded-xl border border-[#E9EAEE] dark:border-[#242A36] bg-[#F8F9FB] dark:bg-[#141820] flex items-center justify-center shrink-0 max-w-full"
+        className="overflow-x-auto overflow-y-hidden rounded-xl border border-[#E9EAEE] dark:border-[#242A36] bg-[#F8F9FB] dark:bg-[#141820] flex items-center justify-center shrink-0 max-w-full"
         style={{
-          width: `${config.width}px`,
+          width: `min(100%, ${config.width}px)`,
           height: `${config.height}px`,
           minHeight: `${config.height}px`,
         }}

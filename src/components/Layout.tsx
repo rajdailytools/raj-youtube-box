@@ -40,13 +40,13 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col neon-stage-bg text-[#0F172A] dark:text-white transition-colors">
+    <div className="min-h-screen w-full max-w-full flex flex-col neon-stage-bg text-[#0F172A] dark:text-white transition-colors">
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenSearch={() => setSearchOpen(true)}
       />
-      <main className="flex-1 pb-24 md:pb-8">{children}</main>
+      <main className="flex-1 w-full max-w-full min-w-0 pb-24 md:pb-8">{children}</main>
       <Footer />
       <MobileBottomNav />
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />

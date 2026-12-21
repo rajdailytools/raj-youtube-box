@@ -105,11 +105,11 @@ export const ToolDiscoveryFilterBar: React.FC<ToolDiscoveryFilterBarProps> = ({
     'w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#050711]/85 text-xs sm:text-sm text-[#0F172A] dark:text-white focus:border-[#00C8FF] outline-none';
 
   return (
-    <div className="space-y-3.5">
+    <div className="w-full max-w-full min-w-0 space-y-3.5">
       {/* Glowing Global Search Bar + Filter Toggle Button */}
-      <div className="flex items-center gap-3">
-        <div className="relative flex-1">
-          <Search className="w-5 h-5 text-[#FF0033] dark:text-[#FF5E7E] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+      <div className="flex items-center gap-2 sm:gap-3 w-full min-w-0">
+        <div className="relative flex-1 min-w-0">
+          <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0033] dark:text-[#FF5E7E] absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={filters.query}
@@ -121,7 +121,7 @@ export const ToolDiscoveryFilterBar: React.FC<ToolDiscoveryFilterBarProps> = ({
             }}
             placeholder="Search YouTube tools, calculators or categories..."
             aria-label="Search YouTube tools, calculators or categories"
-            className="w-full pl-12 pr-11 py-3.5 sm:py-4 rounded-full border-2 border-[#FF1744]/75 bg-white dark:bg-[#080D24]/92 text-sm sm:text-[15px] text-[#0F172A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#CBD5E1]/65 shadow-[0_0_24px_rgba(255,23,68,0.28)] focus:shadow-[0_0_32px_rgba(255,23,68,0.48)] focus:border-[#FF1744] outline-none transition-all"
+            className="w-full min-w-0 pl-10 sm:pl-12 pr-9 sm:pr-11 py-3 sm:py-4 rounded-full border-2 border-[#FF1744]/75 bg-white dark:bg-[#080D24]/92 text-xs min-[390px]:text-sm sm:text-[15px] text-[#0F172A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#CBD5E1]/65 shadow-[0_0_24px_rgba(255,23,68,0.28)] focus:shadow-[0_0_32px_rgba(255,23,68,0.48)] focus:border-[#FF1744] outline-none transition-all"
           />
           {filters.query && (
             <button

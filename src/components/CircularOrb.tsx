@@ -83,10 +83,10 @@ export const CircularOrb: React.FC<CircularOrbProps> = ({
     size === 'sm'
       ? 'w-14 h-14 p-[2.5px]'
       : size === 'lg'
-        ? 'w-28 h-28 sm:w-32 sm:h-32 p-[3px]'
+        ? 'w-20 h-20 min-[390px]:w-24 min-[390px]:h-24 sm:w-32 sm:h-32 p-[3px]'
         : size === 'xl'
-          ? 'w-32 h-32 sm:w-36 sm:h-36 p-[3.5px]'
-          : 'w-20 h-20 sm:w-24 sm:h-24 p-[3px]';
+          ? 'w-28 h-28 min-[390px]:w-32 min-[390px]:h-32 sm:w-36 sm:h-36 p-[3.5px]'
+          : 'w-16 h-16 min-[390px]:w-20 min-[390px]:h-20 sm:w-24 sm:h-24 p-[3px]';
 
   return (
     <div className={`relative inline-flex items-center justify-center shrink-0 ${className}`}>

@@ -98,19 +98,19 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
       </nav>
 
       {/* Tool Page Header */}
-      <header className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-        <div className="flex items-start gap-4 sm:gap-5">
+      <header className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5 min-w-0">
+        <div className="flex items-start gap-3 sm:gap-5 min-w-0">
           <CircularOrb accent={accent} size="md">
-            <ToolIcon name={tool.iconName} className="w-8 h-8" />
+            <ToolIcon name={tool.iconName} className="w-7 h-7 sm:w-8 sm:h-8" />
           </CircularOrb>
-          <div>
-            <p className="text-xs font-bold text-[#FF0033] dark:text-[#00F5FF]">
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold text-[#FF0033] dark:text-[#00F5FF] break-words">
               {tool.categoryName} · Free · Instant Browser Utility
             </p>
-            <h1 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
+            <h1 className="mt-1 text-xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-white break-words">
               {tool.name}
             </h1>
-            <p className="mt-2 text-sm sm:text-base text-[#475569] dark:text-[#CBD5E1]/85 max-w-3xl leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-[#475569] dark:text-[#CBD5E1]/85 max-w-3xl leading-relaxed break-words">
               {tool.description}
             </p>
           </div>

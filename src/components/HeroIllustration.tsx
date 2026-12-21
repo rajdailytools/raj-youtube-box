@@ -2,9 +2,9 @@ import React from 'react';
 
 export const HeroIllustration: React.FC = () => {
   return (
-    <div className="relative w-full max-w-[640px] mx-auto select-none animate-float-slow" aria-hidden="true">
+    <div className="relative w-full max-w-[640px] mx-auto select-none animate-float-slow overflow-visible" aria-hidden="true">
       {/* Ambient neon red/blue/purple stage glow */}
-      <div className="absolute -inset-6 rounded-full bg-[radial-gradient(ellipse_at_30%_30%,rgba(255,0,51,0.32),transparent_60%),radial-gradient(ellipse_at_75%_45%,rgba(0,200,255,0.28),transparent_62%),radial-gradient(ellipse_at_55%_75%,rgba(160,32,240,0.26),transparent_65%)] blur-2xl -z-10" />
+      <div className="absolute inset-0 sm:-inset-6 rounded-full bg-[radial-gradient(ellipse_at_30%_30%,rgba(255,0,51,0.32),transparent_60%),radial-gradient(ellipse_at_75%_45%,rgba(0,200,255,0.28),transparent_62%),radial-gradient(ellipse_at_55%_75%,rgba(160,32,240,0.26),transparent_65%)] blur-2xl -z-10 pointer-events-none" />
 
       <svg
         viewBox="0 0 680 470"

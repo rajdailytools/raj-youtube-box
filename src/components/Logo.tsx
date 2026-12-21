@@ -4,6 +4,7 @@ interface LogoProps {
   className?: string;
   showWordmark?: boolean;
   showSubtitle?: boolean;
+  compactMobile?: boolean;
   size?: 'sm' | 'md' | 'lg';
 }
 
@@ -11,19 +12,32 @@ export const Logo: React.FC<LogoProps> = ({
   className = '',
   showWordmark = true,
   showSubtitle = false,
+  compactMobile = false,
   size = 'md',
 }) => {
   const iconDims =
-    size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-11 h-11' : 'w-9 h-9 sm:w-10 sm:h-10';
+    size === 'sm'
+      ? 'w-8 h-8'
+      : size === 'lg'
+        ? 'w-11 h-11'
+        : compactMobile
+          ? 'w-7 h-7 min-[390px]:w-8 min-[390px]:h-8 sm:w-10 sm:h-10'
+          : 'w-9 h-9 sm:w-10 sm:h-10';
   const textSize =
     size === 'sm'
       ? 'text-base'
       : size === 'lg'
         ? 'text-2xl'
-        : 'text-[18px] sm:text-[21px]';
+        : compactMobile
+          ? 'text-[13px] min-[360px]:text-[14.5px] min-[400px]:text-[16px] sm:text-[21px]'
+          : 'text-[18px] sm:text-[21px]';
 
   return (
-    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none ${className}`}>
+    <span
+      className={`inline-flex items-center ${
+        compactMobile ? 'gap-1.5 sm:gap-2.5 min-w-0 max-w-full' : 'gap-2.5 shrink-0'
+      } whitespace-nowrap select-none ${className}`}
+    >
       <svg
         viewBox="0 0 72 64"
         fill="none"
@@ -83,12 +97,18 @@ export const Logo: React.FC<LogoProps> = ({
       </svg>
 
       {showWordmark && (
-        <span className="flex flex-col leading-none">
-          <span className={`${textSize} font-extrabold tracking-tight text-[#0F172A] dark:text-white`}>
+        <span className="flex flex-col leading-none min-w-0">
+          <span className={`${textSize} font-extrabold tracking-tight text-[#0F172A] dark:text-white truncate`}>
             RajYouTube<span className="text-[#FF0033] dark:text-[#FF1744]">Box</span>
           </span>
           {showSubtitle && (
-            <span className="mt-1 text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] text-[#475569] dark:text-[#CBD5E1]/90">
+            <span
+              className={`${
+                compactMobile
+                  ? 'hidden min-[360px]:block mt-0.5 sm:mt-1 text-[6.8px] min-[390px]:text-[7.5px] sm:text-[10px] tracking-[0.06em] min-[390px]:tracking-[0.11em] sm:tracking-[0.22em]'
+                  : 'mt-1 text-[9px] sm:text-[10px] tracking-[0.22em]'
+              } font-semibold text-[#475569] dark:text-[#CBD5E1]/90 truncate`}
+            >
               YOUTUBE TOOLS PLATFORM
             </span>
           )}

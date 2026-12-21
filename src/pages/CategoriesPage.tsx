@@ -170,25 +170,25 @@ export const CategoriesPage: React.FC = () => {
         </p>
       </header>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 mb-12">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6 lg:gap-8 mb-12">
         {CATEGORIES.map((category, idx) => {
           const count = getToolsInCategory(category.id).length;
           return (
             <Link
               key={category.id}
               to={`/categories/${category.id}`}
-              className="group glass-panel rounded-3xl p-5 flex flex-col items-center text-center hover:-translate-y-1 transition-all"
+              className="group glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-5 flex flex-col items-center text-center min-w-0 hover:-translate-y-1 transition-all"
             >
               <CircularOrb accent={category.accent} size="lg" crown={idx === 2}>
-                <CategoryIcon name={category.iconName} className="w-8 h-8 sm:w-9 sm:h-9" />
+                <CategoryIcon name={category.iconName} className="w-7 h-7 sm:w-9 sm:h-9" />
               </CircularOrb>
-              <h2 className="mt-4 text-sm font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#FF0033] dark:group-hover:text-[#00F5FF] transition-colors leading-snug">
+              <h2 className="mt-3 sm:mt-4 text-xs sm:text-sm font-extrabold text-[#0F172A] dark:text-white group-hover:text-[#FF0033] dark:group-hover:text-[#00F5FF] transition-colors leading-snug break-words w-full">
                 {category.name}
               </h2>
-              <p className="mt-1 text-[11px] font-mono font-bold text-[#FF0033] dark:text-[#00F5FF]">
+              <p className="mt-1 text-[10px] sm:text-[11px] font-mono font-bold text-[#FF0033] dark:text-[#00F5FF]">
                 {count} {count === 1 ? 'Tool' : 'Tools'}
               </p>
-              <p className="mt-1.5 text-[11px] text-[#475569] dark:text-[#CBD5E1]/75 line-clamp-2 leading-tight">
+              <p className="mt-1 text-[10px] sm:text-[11px] text-[#475569] dark:text-[#CBD5E1]/75 line-clamp-2 leading-tight">
                 {category.shortDesc}
               </p>
             </Link>

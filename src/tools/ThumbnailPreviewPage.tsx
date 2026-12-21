@@ -241,7 +241,7 @@ export const ThumbnailPreviewPage: React.FC = () => {
                 Suggested Sidebar (Compact)
               </p>
               <div className="flex items-start gap-3 max-w-[360px]">
-                <div className="w-[168px] shrink-0">
+                <div className="w-[132px] min-[390px]:w-[168px] shrink-0">
                   {renderThumbGraphic('rounded-lg', 'text-[10px] px-1 py-0.5')}
                 </div>
                 <div className="min-w-0">

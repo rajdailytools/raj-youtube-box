@@ -87,20 +87,20 @@ export const HomePage: React.FC = () => {
   return (
     <div className="overflow-x-clip">
       {/* 1. Futuristic 3D Neon Hero Section */}
-      <section className="relative pt-8 sm:pt-12 pb-8 sm:pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-6 sm:pt-12 pb-8 sm:pb-12 w-full max-w-full">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-            <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
+            <div className="lg:col-span-6 space-y-5 text-center lg:text-left min-w-0">
               <p className="text-xs sm:text-sm font-black tracking-[0.28em] uppercase text-[#FF0033] dark:text-[#FF5E7E]">
                 ALL-IN-ONE
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-black tracking-tight leading-[1.06] text-[#0F172A] dark:text-white">
-                YouTube Tools
-                <span className="mt-1 inline-flex items-center gap-3 bg-gradient-to-r from-[#FF0033] via-[#FF4D6D] to-[#FF1744] bg-clip-text text-transparent">
+              <h1 className="text-3xl min-[360px]:text-4xl sm:text-5xl lg:text-[58px] font-black tracking-tight leading-[1.08] text-[#0F172A] dark:text-white">
+                <span className="block">YouTube Tools</span>
+                <span className="mt-1 inline-flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3 bg-gradient-to-r from-[#FF0033] via-[#FF4D6D] to-[#FF1744] bg-clip-text text-transparent">
                   Platform
                   <svg
                     viewBox="0 0 28 28"
-                    className="w-8 h-8 sm:w-10 sm:h-10 text-[#FF1744] drop-shadow-[0_0_16px_rgba(255,23,68,0.85)]"
+                    className="w-7 h-7 sm:w-10 sm:h-10 text-[#FF1744] drop-shadow-[0_0_16px_rgba(255,23,68,0.85)] shrink-0"
                     fill="none"
                     aria-hidden="true"
                   >
@@ -143,7 +143,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* 2. 4-Column Feature Highlight Bar */}
-          <div className="mt-8 sm:mt-10 glass-panel rounded-2xl lg:rounded-full px-4 sm:px-8 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-slate-200 dark:divide-white/12">
+          <div className="mt-8 sm:mt-10 glass-panel rounded-2xl lg:rounded-full px-3 sm:px-8 py-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-0 lg:divide-x divide-slate-200 dark:divide-white/12">
             {[
               {
                 icon: Users,
@@ -172,13 +172,13 @@ export const HomePage: React.FC = () => {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="flex items-center justify-center gap-3 px-2">
-                  <Icon className={`w-6 h-6 sm:w-7 sm:h-7 shrink-0 ${item.color}`} />
-                  <div className="text-left">
-                    <p className="text-sm sm:text-[15px] font-extrabold text-[#0F172A] dark:text-white leading-tight">
+                <div key={item.title} className="flex items-center justify-start lg:justify-center gap-2 sm:gap-3 px-1 sm:px-2 min-w-0">
+                  <Icon className={`w-5 h-5 sm:w-7 sm:h-7 shrink-0 ${item.color}`} />
+                  <div className="text-left min-w-0">
+                    <p className="text-xs sm:text-[15px] font-extrabold text-[#0F172A] dark:text-white leading-tight break-words">
                       {item.title}
                     </p>
-                    <p className="text-[11px] text-[#475569] dark:text-[#CBD5E1]/75 leading-tight mt-0.5">
+                    <p className="text-[10px] sm:text-[11px] text-[#475569] dark:text-[#CBD5E1]/75 leading-tight mt-0.5 break-words">
                       {item.sub}
                     </p>
                   </div>

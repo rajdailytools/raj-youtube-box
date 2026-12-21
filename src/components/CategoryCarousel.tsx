@@ -93,13 +93,13 @@ export const CategoryCarousel: React.FC = () => {
   return (
     <section
       aria-labelledby="popular-categories-heading"
-      className="py-10 sm:py-14 relative"
+      className="py-10 sm:py-14 relative w-full max-w-full overflow-x-clip"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center justify-center w-8 h-6 rounded-md bg-[#FF0033] text-white shadow-[0_0_14px_rgba(255,0,51,0.65)] shrink-0">
