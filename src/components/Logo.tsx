@@ -3,65 +3,95 @@ import React from 'react';
 interface LogoProps {
   className?: string;
   showWordmark?: boolean;
+  showSubtitle?: boolean;
   size?: 'sm' | 'md' | 'lg';
 }
 
 export const Logo: React.FC<LogoProps> = ({
   className = '',
   showWordmark = true,
+  showSubtitle = false,
   size = 'md',
 }) => {
   const iconDims =
-    size === 'sm' ? 'w-7 h-7' : size === 'lg' ? 'w-10 h-10' : 'w-8 h-8';
+    size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-11 h-11' : 'w-9 h-9 sm:w-10 sm:h-10';
   const textSize =
     size === 'sm'
       ? 'text-base'
       : size === 'lg'
-        ? 'text-xl'
-        : 'text-[17px]';
+        ? 'text-2xl'
+        : 'text-[18px] sm:text-[21px]';
 
   return (
     <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none ${className}`}>
       <svg
-        viewBox="0 0 64 64"
+        viewBox="0 0 72 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`${iconDims} shrink-0`}
+        className={`${iconDims} shrink-0 drop-shadow-[0_4px_14px_rgba(255,0,51,0.55)]`}
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="rytb-logo-grad" x1="6" y1="14" x2="58" y2="56" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#E62117" />
-            <stop offset="100%" stopColor="#FF6860" />
+          <linearGradient id="rytb-3d-face" x1="8" y1="16" x2="60" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FF3358" />
+            <stop offset="48%" stopColor="#FF0033" />
+            <stop offset="100%" stopColor="#B80024" />
+          </linearGradient>
+          <linearGradient id="rytb-3d-side" x1="56" y1="18" x2="68" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#A020F0" />
+            <stop offset="100%" stopColor="#00C8FF" />
+          </linearGradient>
+          <linearGradient id="rytb-crown-gold" x1="36" y1="2" x2="62" y2="18" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFE45E" />
+            <stop offset="55%" stopColor="#FFB703" />
+            <stop offset="100%" stopColor="#FB8500" />
+          </linearGradient>
+          <linearGradient id="rytb-gloss" x1="12" y1="18" x2="46" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {/* Subtle toolbox handle */}
+
+        {/* 3D Extruded side bevel */}
+        <rect x="12" y="18" width="52" height="39" rx="12" fill="url(#rytb-3d-side)" opacity="0.88" />
+        {/* Main glossy play body */}
+        <rect x="6" y="18" width="52" height="39" rx="12" fill="url(#rytb-3d-face)" />
+        {/* Top glass highlight */}
         <path
-          d="M23 16V12.5C23 10.567 24.567 9 26.5 9H37.5C39.433 9 41 10.567 41 12.5V16"
-          stroke="#E62117"
-          strokeWidth="4.2"
-          strokeLinecap="round"
+          d="M18 20H46C51 20 55 24 55 29V32C42 36 22 36 9 32V29C9 24 13 20 18 20Z"
+          fill="url(#rytb-gloss)"
         />
-        {/* Utility box body */}
-        <rect x="6" y="16" width="52" height="40" rx="12" fill="url(#rytb-logo-grad)" />
-        {/* Subtle top clasp seam */}
-        <path d="M6 27H58" stroke="#FFFFFF" strokeOpacity="0.24" strokeWidth="2" />
-        {/* Corner utility latch accents */}
-        <rect x="14" y="23.5" width="6" height="4.5" rx="1.5" fill="#FFFFFF" fillOpacity="0.88" />
-        <rect x="44" y="23.5" width="6" height="4.5" rx="1.5" fill="#FFFFFF" fillOpacity="0.88" />
-        {/* Crisp video play symbol */}
+        {/* Crisp white 3D Play triangle */}
         <path
-          d="M27 31L40.5 38.5L27 46V31Z"
+          d="M27 30L42 38L27 46V30Z"
           fill="#FFFFFF"
           stroke="#FFFFFF"
           strokeWidth="2"
           strokeLinejoin="round"
         />
+        {/* Subtle Gold Crown accent */}
+        <g transform="translate(36, 4) rotate(22)">
+          <path
+            d="M2 14L4 5L10 9.5L14 2L18 9.5L24 5L26 14H2Z"
+            fill="url(#rytb-crown-gold)"
+            stroke="#FFF3B0"
+            strokeWidth="0.9"
+            strokeLinejoin="round"
+          />
+          <rect x="3" y="14" width="22" height="3" rx="1.5" fill="#F59E0B" />
+        </g>
       </svg>
 
       {showWordmark && (
-        <span className={`${textSize} font-bold tracking-tight text-[#20242B] dark:text-[#F3F5F8]`}>
-          Raj<span className="text-[#E62117] dark:text-[#FF7770]">YouTube</span>Box
+        <span className="flex flex-col leading-none">
+          <span className={`${textSize} font-extrabold tracking-tight text-[#0F172A] dark:text-white`}>
+            RajYouTube<span className="text-[#FF0033] dark:text-[#FF1744]">Box</span>
+          </span>
+          {showSubtitle && (
+            <span className="mt-1 text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] text-[#475569] dark:text-[#CBD5E1]/90">
+              YOUTUBE TOOLS PLATFORM
+            </span>
+          )}
         </span>
       )}
     </span>

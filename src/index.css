@@ -5,21 +5,29 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Upgraded Premium YouTube Red, Midnight Black & Silver Theme Tokens */
+  /* Premium Neon 3D Creator Dashboard Palette */
+  --color-neon-midnight: #050711;
+  --color-neon-navy: #080D24;
   --color-yt-red: #FF0033;
-  --color-yt-red-hover: #B91C1C;
+  --color-yt-red-hover: #D90429;
+  --color-yt-neon-red: #FF1744;
   --color-yt-deep: #B91C1C;
   --color-yt-coral: #FF4D6A;
   --color-yt-soft: #FFF1F3;
+  --color-neon-blue: #00C8FF;
+  --color-neon-purple: #A020F0;
+  --color-neon-cyan: #00F5FF;
+  --color-soft-silver: #CBD5E1;
+
   --color-yt-midnight: #171717;
   --color-yt-charcoal: #262626;
   --color-yt-silver: #9CA3AF;
-  --color-yt-light-bg: #F5F5F5;
-  --color-yt-dark-bg: #0B0B0F;
-  --color-ink-main: #171717;
-  --color-ink-secondary: #6B7280;
-  --color-surface-section: #F5F5F5;
-  --color-border-subtle: #E5E7EB;
+  --color-yt-light-bg: #F4F6FB;
+  --color-yt-dark-bg: #050711;
+  --color-ink-main: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-surface-section: #F1F5F9;
+  --color-border-subtle: #E2E8F0;
 }
 
 @layer base {
@@ -28,6 +36,11 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3 {
@@ -39,18 +52,124 @@
   }
 
   .dark body {
+    background-color: #050711;
+    color: #FFFFFF;
     letter-spacing: 0.005em;
   }
 
   :focus-visible {
-    outline: 2px solid #FF0033;
+    outline: 2px solid #00C8FF;
     outline-offset: 2px;
   }
+}
+
+/* Futuristic dark ambient background & neon surface helpers */
+.neon-stage-bg {
+  background-color: #F4F6FB;
+}
+
+.dark .neon-stage-bg {
+  background-color: #050711;
+  background-image:
+    radial-gradient(ellipse 65% 42% at 15% 10%, rgba(255, 0, 51, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 38% at 88% 12%, rgba(0, 200, 255, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 50% 48%, rgba(160, 32, 240, 0.10), transparent 68%),
+    linear-gradient(180deg, #050711 0%, #080D24 52%, #050711 100%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.dark .glass-panel {
+  background: rgba(8, 13, 36, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dark .glass-header {
+  background: rgba(5, 7, 17, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.btn-neon-red {
+  background: linear-gradient(135deg, #FF0033 0%, #FF1744 55%, #D90429 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28) inset, 0 8px 28px -6px rgba(255, 0, 51, 0.65);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease;
+}
+
+.btn-neon-red:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45) inset, 0 12px 34px -4px rgba(255, 23, 68, 0.85);
+}
+
+.btn-neon-red:active {
+  transform: translateY(0);
+}
+
+/* 3D circular icon ring depth */
+.orb-3d {
+  position: relative;
+  border-radius: 9999px;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+}
+
+.orb-3d::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.24), transparent 58%);
+  pointer-events: none;
+}
+
+.orb-3d:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+/* Subtle floating hero motion */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly on horizontal carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe mobile bottom spacing */
+.safe-pb-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-float-slow {
+    animation: none !important;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

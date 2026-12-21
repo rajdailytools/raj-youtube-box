@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Heart } from 'lucide-react';
 import type { ToolItem } from '../data/tools';
-import { TOOLS, getRelatedTools } from '../data/tools';
+import { getCategoryById, getRelatedTools, TOOLS } from '../data/tools';
 import { useSEO } from '../hooks/useSEO';
+import { useSavedTools } from '../hooks/useSavedTools';
 import { ToolIcon } from './ToolIcon';
+import { CircularOrb } from './CircularOrb';
 import { ToolCard } from './ToolCard';
 import { FaqAccordion, type FaqEntry } from './FaqAccordion';
 import { AdsterraBanner, AdsterraNativeBanner } from './AdUnit';
@@ -35,6 +37,10 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
   children,
 }) => {
   const relatedTools = getRelatedTools(tool);
+  const { isSaved, toggleSaveTool } = useSavedTools();
+  const saved = isSaved(tool.id);
+  const category = getCategoryById(tool.category);
+  const accent = tool.accent || category?.accent || 'red';
 
   useSEO({
     title: tool.seoTitle,
@@ -57,9 +63,9 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[#69717C] dark:text-[#9BA3B0]">
+        <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[#475569] dark:text-[#CBD5E1]/75">
           <li>
-            <Link to="/" className="hover:text-[#E62117] dark:hover:text-[#FF7770] transition-colors">
+            <Link to="/" className="hover:text-[#FF0033] dark:hover:text-[#00F5FF] transition-colors">
               Home
             </Link>
           </li>
@@ -67,10 +73,7 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
             <ChevronRight className="w-3.5 h-3.5" />
           </li>
           <li>
-            <Link
-              to="/tools"
-              className="hover:text-[#E62117] dark:hover:text-[#FF7770] transition-colors"
-            >
+            <Link to="/tools" className="hover:text-[#FF0033] dark:hover:text-[#00F5FF] transition-colors">
               All Tools
             </Link>
           </li>
@@ -80,7 +83,7 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
           <li>
             <Link
               to={`/categories/${tool.category}`}
-              className="hover:text-[#E62117] dark:hover:text-[#FF7770] transition-colors"
+              className="hover:text-[#FF0033] dark:hover:text-[#00F5FF] transition-colors"
             >
               {tool.categoryName}
             </Link>
@@ -88,30 +91,43 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
           <li aria-hidden="true">
             <ChevronRight className="w-3.5 h-3.5" />
           </li>
-          <li aria-current="page" className="font-medium text-[#20242B] dark:text-[#F3F5F8]">
+          <li aria-current="page" className="font-bold text-[#0F172A] dark:text-white">
             {tool.shortName}
           </li>
         </ol>
       </nav>
 
       {/* Tool Page Header */}
-      <header className="mb-8 sm:mb-10">
-        <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#FFF4F2] dark:bg-[#2B1719] text-[#E62117] dark:text-[#FF7770] flex items-center justify-center shrink-0 mt-0.5">
-            <ToolIcon name={tool.iconName} className="w-6 h-6" />
-          </div>
+      <header className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="flex items-start gap-4 sm:gap-5">
+          <CircularOrb accent={accent} size="md">
+            <ToolIcon name={tool.iconName} className="w-8 h-8" />
+          </CircularOrb>
           <div>
-            <p className="text-xs font-medium text-[#E62117] dark:text-[#FF7770]">
-              {tool.categoryName} · Free · Instant
+            <p className="text-xs font-bold text-[#FF0033] dark:text-[#00F5FF]">
+              {tool.categoryName} · Free · Instant Browser Utility
             </p>
-            <h1 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#20242B] dark:text-[#F3F5F8]">
+            <h1 className="mt-1 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
               {tool.name}
             </h1>
-            <p className="mt-2.5 text-[15px] sm:text-base text-[#69717C] dark:text-[#9BA3B0] max-w-3xl leading-relaxed">
+            <p className="mt-2 text-sm sm:text-base text-[#475569] dark:text-[#CBD5E1]/85 max-w-3xl leading-relaxed">
               {tool.description}
             </p>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => toggleSaveTool(tool.id)}
+          className={`self-start sm:self-center inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold border transition-all whitespace-nowrap shrink-0 ${
+            saved
+              ? 'border-[#FF1744] bg-[#FF0033]/20 text-[#FF0033] dark:text-[#FF5E7E] shadow-[0_0_18px_rgba(255,23,68,0.45)]'
+              : 'border-slate-300 dark:border-white/20 bg-white dark:bg-[#080D24] text-[#0F172A] dark:text-white hover:border-[#FF1744]'
+          }`}
+        >
+          <Heart className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
+          <span>{saved ? 'Saved' : 'Save Tool'}</span>
+        </button>
       </header>
 
       {/* Interactive Calculator Workspace (Protected — No Ad Overlap) */}
@@ -127,29 +143,24 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
       {/* Informational Guide + FAQs with Tall Desktop Sidebar (160x600) */}
       <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_176px] xl:gap-8 items-start mb-12">
         <div className="min-w-0">
-          {/* Educational Content Grid: Formula, Example, How to Use */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
-            <div className="lg:col-span-7 space-y-8">
-              {/* Formula Explanation */}
-              <div className="rounded-2xl bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-7">
-                <h2 className="text-lg font-bold text-[#20242B] dark:text-[#F3F5F8]">{formulaTitle}</h2>
-                <div className="mt-4 px-4 py-3.5 rounded-xl bg-[#FFF4F2] dark:bg-[#2B1719] font-mono text-sm font-semibold text-[#E62117] dark:text-[#FF7770] overflow-x-auto">
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="glass-panel rounded-2xl p-6 sm:p-7">
+                <h2 className="text-lg font-extrabold text-[#0F172A] dark:text-white">{formulaTitle}</h2>
+                <div className="mt-4 px-4 py-3.5 rounded-xl bg-[#FF0033]/8 dark:bg-[#FF0033]/15 border border-[#FF1744]/25 font-mono text-sm font-bold text-[#FF0033] dark:text-[#FF5E7E] overflow-x-auto">
                   {formulaExpression}
                 </div>
-                <p className="mt-4 text-sm text-[#69717C] dark:text-[#9BA3B0] leading-relaxed">
+                <p className="mt-4 text-sm text-[#475569] dark:text-[#CBD5E1]/85 leading-relaxed">
                   {formulaExplanation}
                 </p>
               </div>
 
-              {/* Example Calculation */}
-              <div className="rounded-2xl bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-7">
-                <h2 className="text-lg font-bold text-[#20242B] dark:text-[#F3F5F8]">
-                  Example Calculation
-                </h2>
+              <div className="glass-panel rounded-2xl p-6 sm:p-7">
+                <h2 className="text-lg font-extrabold text-[#0F172A] dark:text-white">Example Calculation</h2>
                 <div className="mt-4 space-y-4 text-sm">
                   <div>
-                    <p className="font-semibold text-[#20242B] dark:text-[#F3F5F8] mb-1.5">Inputs</p>
-                    <ul className="space-y-1 text-[#69717C] dark:text-[#9BA3B0]">
+                    <p className="font-bold text-[#0F172A] dark:text-white mb-1.5">Inputs</p>
+                    <ul className="space-y-1 text-[#475569] dark:text-[#CBD5E1]/80">
                       {exampleCalculation.inputs.map((inp) => (
                         <li key={inp} className="font-mono text-xs sm:text-sm">
                           • {inp}
@@ -158,8 +169,8 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
                     </ul>
                   </div>
                   <div>
-                    <p className="font-semibold text-[#20242B] dark:text-[#F3F5F8] mb-1.5">Steps</p>
-                    <ul className="space-y-1 text-[#69717C] dark:text-[#9BA3B0]">
+                    <p className="font-bold text-[#0F172A] dark:text-white mb-1.5">Steps</p>
+                    <ul className="space-y-1 text-[#475569] dark:text-[#CBD5E1]/80">
                       {exampleCalculation.steps.map((step) => (
                         <li key={step} className="font-mono text-xs sm:text-sm">
                           {step}
@@ -167,10 +178,10 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
                       ))}
                     </ul>
                   </div>
-                  <div className="pt-3 border-t border-[#E9EAEE] dark:border-[#242A36]">
-                    <p className="font-semibold text-[#20242B] dark:text-[#F3F5F8]">
+                  <div className="pt-3 border-t border-slate-200 dark:border-white/10">
+                    <p className="font-bold text-[#0F172A] dark:text-white">
                       Result:{' '}
-                      <span className="font-mono text-[#E62117] dark:text-[#FF7770]">
+                      <span className="font-mono text-[#FF0033] dark:text-[#00F5FF]">
                         {exampleCalculation.outcome}
                       </span>
                     </p>
@@ -179,17 +190,16 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
               </div>
             </div>
 
-            {/* How to Use */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#F8F9FB] dark:bg-[#141820] border border-[#E9EAEE] dark:border-[#242A36] p-6 sm:p-7 h-full">
-                <h2 className="text-lg font-bold text-[#20242B] dark:text-[#F3F5F8]">How to Use</h2>
+              <div className="glass-panel rounded-2xl p-6 sm:p-7 h-full">
+                <h2 className="text-lg font-extrabold text-[#0F172A] dark:text-white">How to Use</h2>
                 <ol className="mt-5 space-y-4">
                   {howToUse.map((step, index) => (
                     <li key={step} className="flex items-start gap-3.5 text-sm">
-                      <span className="w-6 h-6 rounded-lg bg-white dark:bg-[#1A1F29] border border-[#E9EAEE] dark:border-[#2A3140] text-xs font-mono font-bold text-[#E62117] dark:text-[#FF7770] flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-lg bg-[#FF0033]/12 dark:bg-[#00C8FF]/18 border border-[#FF1744]/30 dark:border-[#00C8FF]/40 text-xs font-mono font-bold text-[#FF0033] dark:text-[#00F5FF] flex items-center justify-center shrink-0 mt-0.5">
                         {index + 1}
                       </span>
-                      <span className="text-[#69717C] dark:text-[#9BA3B0] leading-relaxed">{step}</span>
+                      <span className="text-[#475569] dark:text-[#CBD5E1]/85 leading-relaxed">{step}</span>
                     </li>
                   ))}
                 </ol>
@@ -206,7 +216,7 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
           <section aria-labelledby="tool-faq-heading">
             <h2
               id="tool-faq-heading"
-              className="text-xl sm:text-2xl font-bold tracking-tight text-[#20242B] dark:text-[#F3F5F8] mb-5"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-white mb-5"
             >
               Frequently Asked Questions
             </h2>
@@ -214,7 +224,7 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
           </section>
         </div>
 
-        {/* Desktop-only Tall Sidebar (160x600) alongside ample guide + FAQ height */}
+        {/* Desktop-only Tall Sidebar (160x600) */}
         <div className="hidden xl:block sticky top-24">
           <AdsterraBanner slot="160x600" mediaQuery="(min-width: 1280px)" />
         </div>
@@ -231,13 +241,13 @@ export const ToolPageLayout: React.FC<ToolPageLayoutProps> = ({
           <div className="flex items-center justify-between gap-4 mb-5">
             <h2
               id="related-tools-heading"
-              className="text-xl sm:text-2xl font-bold tracking-tight text-[#20242B] dark:text-[#F3F5F8]"
+              className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-white"
             >
               Related YouTube Tools
             </h2>
             <Link
               to="/tools"
-              className="text-sm font-semibold text-[#E62117] dark:text-[#FF7770] hover:underline whitespace-nowrap"
+              className="text-sm font-bold text-[#FF0033] dark:text-[#00F5FF] hover:underline whitespace-nowrap"
             >
               View all {TOOLS.length} tools
             </Link>

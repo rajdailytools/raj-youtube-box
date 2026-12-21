@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { MobileBottomNav } from './MobileBottomNav';
 import { SearchModal } from './SearchModal';
 import { GlobalAdScripts } from './GlobalAdScripts';
 import { useTheme } from '../hooks/useTheme';
@@ -17,11 +18,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   useEffect(() => {
     if (hash) {
-      const target = document.getElementById(hash.slice(1));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
+      const targetId = hash.slice(1);
+      setTimeout(() => {
+        const target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+      return;
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, hash]);
@@ -38,14 +40,15 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-[#0E1116] text-[#20242B] dark:text-[#F3F5F8]">
+    <div className="min-h-screen flex flex-col neon-stage-bg text-[#0F172A] dark:text-white transition-colors">
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenSearch={() => setSearchOpen(true)}
       />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 pb-24 md:pb-8">{children}</main>
       <Footer />
+      <MobileBottomNav />
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       <GlobalAdScripts />
     </div>

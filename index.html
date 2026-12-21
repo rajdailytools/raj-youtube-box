@@ -42,16 +42,19 @@
       rel="stylesheet"
     />
 
-    <!-- Prevent dark mode flash -->
+    <!-- Prevent theme flash (defaults to dark neon dashboard) -->
     <script>
       (function () {
         try {
           var stored = localStorage.getItem('rytb-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (stored === 'dark' || (!stored && prefersDark)) {
+          if (stored !== 'light') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
       })();
     </script>
 
@@ -79,7 +82,7 @@
       }
     </script>
   </head>
-  <body class="bg-white text-[#171717] antialiased selection:bg-[#FFF4F2] selection:text-[#FF0033] dark:bg-[#0B0B0F] dark:text-[#F5F5F5] dark:selection:bg-[#3A1618] dark:selection:text-[#FF4D6A]">
+  <body class="bg-[#F4F6FB] text-[#0F172A] antialiased selection:bg-[#FF0033]/20 selection:text-[#FF0033] dark:bg-[#050711] dark:text-white dark:selection:bg-[#FF0033]/35 dark:selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

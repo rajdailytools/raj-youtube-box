@@ -2,354 +2,174 @@ import React from 'react';
 
 export const HeroIllustration: React.FC = () => {
   return (
-    <div className="relative w-full max-w-[600px] mx-auto select-none" aria-hidden="true">
-      {/* Subtle soft red radial ambient backdrop */}
-      <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-[#FFF4F2] via-[#FFFFFF] to-[#FFE8E5]/60 dark:from-[#261416] dark:via-[#141820] dark:to-[#1E1418] -z-10" />
+    <div className="relative w-full max-w-[640px] mx-auto select-none animate-float-slow" aria-hidden="true">
+      {/* Ambient neon red/blue/purple stage glow */}
+      <div className="absolute -inset-6 rounded-full bg-[radial-gradient(ellipse_at_30%_30%,rgba(255,0,51,0.32),transparent_60%),radial-gradient(ellipse_at_75%_45%,rgba(0,200,255,0.28),transparent_62%),radial-gradient(ellipse_at_55%_75%,rgba(160,32,240,0.26),transparent_65%)] blur-2xl -z-10" />
 
       <svg
-        viewBox="0 0 640 480"
+        viewBox="0 0 680 470"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-auto drop-shadow-[0_20px_45px_rgba(32,36,43,0.08)] dark:drop-shadow-[0_20px_45px_rgba(0,0,0,0.45)]"
+        className="w-full h-auto drop-shadow-[0_24px_55px_rgba(0,0,0,0.65)]"
         role="img"
-        aria-label="Creator studio monitor showing video thumbnails, analytics growth chart, and editing timeline"
+        aria-label="3D YouTube creator workstation with laptop analytics dashboard, microphone, DSLR camera, clapperboard, headphones, silver play plaque, and glowing ring light"
       >
         <defs>
-          <linearGradient id="heroRedGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#E62117" />
-            <stop offset="100%" stopColor="#FF7770" />
+          <linearGradient id="stageTop" x1="120" y1="320" x2="560" y2="415" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#3B0B1B" />
+            <stop offset="48%" stopColor="#121833" />
+            <stop offset="100%" stopColor="#082848" />
           </linearGradient>
-          <linearGradient id="heroAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#E62117" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#FF7770" stopOpacity="0.01" />
+          <linearGradient id="stageRim" x1="90" y1="360" x2="590" y2="390" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FF1744" />
+            <stop offset="50%" stopColor="#A020F0" />
+            <stop offset="100%" stopColor="#00C8FF" />
           </linearGradient>
-          <linearGradient id="heroCoralSoft" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFF4F2" />
-            <stop offset="100%" stopColor="#FFE4E0" />
+          <linearGradient id="lapScreen" x1="205" y1="88" x2="495" y2="290" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#141937" />
+            <stop offset="55%" stopColor="#2A0F33" />
+            <stop offset="100%" stopColor="#0E2D4D" />
           </linearGradient>
-          <linearGradient id="thumb1Grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FF7770" />
-            <stop offset="100%" stopColor="#E62117" />
+          <linearGradient id="ytRed3d" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#FF3B5C" />
+            <stop offset="50%" stopColor="#FF0033" />
+            <stop offset="100%" stopColor="#A80022" />
           </linearGradient>
-          <linearGradient id="thumb2Grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#2B3340" />
-            <stop offset="100%" stopColor="#465063" />
+          <linearGradient id="growthArrow" x1="340" y1="265" x2="470" y2="135" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#A020F0" />
+            <stop offset="50%" stopColor="#FF1744" />
+            <stop offset="100%" stopColor="#FFD166" />
           </linearGradient>
+          <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#00F5FF" />
+            <stop offset="100%" stopColor="#A020F0" />
+          </linearGradient>
+          <linearGradient id="plaqueGrad" x1="485" y1="185" x2="595" y2="345" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#E2E8F0" />
+            <stop offset="45%" stopColor="#94A3B8" />
+            <stop offset="100%" stopColor="#475569" />
+          </linearGradient>
+          <linearGradient id="ringLightGrad" x1="535" y1="55" x2="645" y2="175" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="45%" stopColor="#FF7770" />
+            <stop offset="100%" stopColor="#FF0033" />
+          </linearGradient>
+          <radialGradient id="ringGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FF6B35" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#FF0033" stopOpacity="0" />
+          </radialGradient>
         </defs>
 
-        {/* Soft geometric background shapes */}
-        <circle cx="548" cy="76" r="54" fill="#FFF4F2" className="dark:fill-[#2B1719]" />
-        <circle cx="84" cy="396" r="42" fill="#FFF4F2" className="dark:fill-[#2B1719]" />
-        <rect
-          x="52"
-          y="46"
-          width="536"
-          height="356"
-          rx="26"
-          fill="#FFFFFF"
-          stroke="#E9EAEE"
-          strokeWidth="2"
-          className="dark:fill-[#1A1F29] dark:stroke-[#2A3140]"
-        />
+        {/* Glowing neon streaks behind workstation */}
+        <path d="M55 240 L215 95" stroke="#FF1744" strokeWidth="2.5" strokeOpacity="0.55" strokeLinecap="round" />
+        <path d="M460 72 L645 210" stroke="#00C8FF" strokeWidth="2.5" strokeOpacity="0.55" strokeLinecap="round" />
+        <path d="M90 120 L240 60" stroke="#A020F0" strokeWidth="2" strokeOpacity="0.4" strokeLinecap="round" />
 
-        {/* Monitor stand */}
-        <path
-          d="M278 402H362L376 444H264L278 402Z"
-          fill="#E9EAEE"
-          className="dark:fill-[#252C3A]"
-        />
-        <rect
-          x="228"
-          y="442"
-          width="184"
-          height="12"
-          rx="6"
-          fill="#D7DBE2"
-          className="dark:fill-[#2F3748]"
-        />
+        {/* Ring light glow & tripod (back right) */}
+        <circle cx="590" cy="118" r="76" fill="url(#ringGlow)" />
+        <rect x="585" y="176" width="10" height="175" rx="4" fill="#1E293B" stroke="#00C8FF" strokeOpacity="0.35" />
+        <circle cx="590" cy="118" r="46" stroke="url(#ringLightGrad)" strokeWidth="14" />
+        <circle cx="590" cy="118" r="39" stroke="#FFFFFF" strokeWidth="2" strokeOpacity="0.85" />
 
-        {/* Monitor Top Window Bar */}
-        <rect
-          x="64"
-          y="58"
-          width="512"
-          height="36"
-          rx="12"
-          fill="#F8F9FB"
-          className="dark:fill-[#141820]"
-        />
-        <circle cx="84" cy="76" r="4.5" fill="#E62117" />
-        <circle cx="98" cy="76" r="4.5" fill="#FF7770" />
-        <circle cx="112" cy="76" r="4.5" fill="#D5D9E0" className="dark:fill-[#3A4356]" />
-        <rect
-          x="138"
-          y="69"
-          width="142"
-          height="14"
-          rx="7"
-          fill="#FFFFFF"
-          stroke="#E9EAEE"
-          className="dark:fill-[#1A1F29] dark:stroke-[#2A3140]"
-        />
-        <rect x="148" y="74" width="66" height="4" rx="2" fill="#9AA2AF" />
-        <rect x="498" y="67" width="64" height="18" rx="6" fill="url(#heroRedGrad)" />
-        <rect x="512" y="74" width="36" height="4" rx="2" fill="#FFFFFF" />
+        {/* Circular 3D Glowing Pedestal Stage */}
+        <ellipse cx="342" cy="396" rx="258" ry="44" fill="#03050D" opacity="0.85" />
+        <ellipse cx="342" cy="378" rx="252" ry="44" fill="#0B1026" stroke="url(#stageRim)" strokeWidth="4" />
+        <ellipse cx="342" cy="368" rx="242" ry="38" fill="url(#stageTop)" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
 
-        {/* Left Sidebar inside monitor */}
-        <rect
-          x="64"
-          y="104"
-          width="104"
-          height="284"
-          rx="14"
-          fill="#F8F9FB"
-          className="dark:fill-[#141820]"
-        />
-        {/* Active sidebar item */}
-        <rect x="74" y="118" width="84" height="28" rx="8" fill="#FFF4F2" className="dark:fill-[#2E1719]" />
-        <rect x="84" y="128" width="10" height="8" rx="2" fill="#E62117" />
-        <rect x="100" y="130" width="46" height="4" rx="2" fill="#E62117" />
-        {/* Secondary sidebar items */}
-        <rect x="84" y="160" width="10" height="8" rx="2" fill="#CBD1DC" className="dark:fill-[#3A4356]" />
-        <rect x="100" y="162" width="42" height="4" rx="2" fill="#9AA2AF" />
-        <rect x="84" y="186" width="10" height="8" rx="2" fill="#CBD1DC" className="dark:fill-[#3A4356]" />
-        <rect x="100" y="188" width="48" height="4" rx="2" fill="#9AA2AF" />
-        <rect x="84" y="212" width="10" height="8" rx="2" fill="#CBD1DC" className="dark:fill-[#3A4356]" />
-        <rect x="100" y="214" width="36" height="4" rx="2" fill="#9AA2AF" />
-
-        {/* Mini Subscriber Progress Block in sidebar */}
-        <rect
-          x="74"
-          y="252"
-          width="84"
-          height="124"
-          rx="10"
-          fill="#FFFFFF"
-          stroke="#E9EAEE"
-          className="dark:fill-[#1A1F29] dark:stroke-[#2A3140]"
-        />
-        <rect x="84" y="264" width="44" height="5" rx="2.5" fill="#69717C" />
-        <rect x="84" y="276" width="58" height="10" rx="3" fill="#20242B" className="dark:fill-[#F3F5F8]" />
-        {/* Bar chart inside sidebar card */}
-        <rect x="86" y="330" width="8" height="32" rx="3" fill="#FFE0DC" className="dark:fill-[#3C2023]" />
-        <rect x="98" y="320" width="8" height="42" rx="3" fill="#FFB5AE" className="dark:fill-[#5E282C]" />
-        <rect x="110" y="310" width="8" height="52" rx="3" fill="#FF7770" />
-        <rect x="122" y="298" width="8" height="64" rx="3" fill="#E62117" />
-        <rect x="134" y="304" width="8" height="58" rx="3" fill="#FF7770" />
-
-        {/* Main Center Workspace: Video Thumbnail & Player Preview */}
-        <rect
-          x="180"
-          y="104"
-          width="228"
-          height="148"
-          rx="14"
-          fill="#FFFFFF"
-          stroke="#E9EAEE"
-          className="dark:fill-[#141820] dark:stroke-[#2A3140]"
-        />
-        {/* Video Thumbnail Surface */}
-        <rect x="192" y="116" width="204" height="96" rx="10" fill="url(#thumb1Grad)" />
-        {/* Abstract thumbnail grid pattern */}
-        <circle cx="366" cy="140" r="24" fill="#FFFFFF" fillOpacity="0.14" />
-        <circle cx="218" cy="196" r="18" fill="#FFFFFF" fillOpacity="0.12" />
-        {/* Crisp Play Button */}
-        <circle cx="294" cy="164" r="22" fill="#FFFFFF" />
-        <path d="M289 155L304 164L289 173V155Z" fill="#E62117" />
-        {/* Thumbnail timestamp badge */}
-        <rect x="352" y="192" width="36" height="14" rx="4" fill="#20242B" fillOpacity="0.82" />
-        <rect x="359" y="197" width="22" height="4" rx="2" fill="#FFFFFF" />
-        {/* Video title & views lines */}
-        <rect x="192" y="222" width="136" height="7" rx="3.5" fill="#20242B" className="dark:fill-[#F3F5F8]" />
-        <rect x="192" y="234" width="88" height="5" rx="2.5" fill="#9AA2AF" />
-        <rect x="346" y="224" width="50" height="14" rx="5" fill="#FFF4F2" className="dark:fill-[#2E1719]" />
-        <rect x="355" y="229" width="32" height="4" rx="2" fill="#E62117" />
-
-        {/* Right Panel: Analytics Growth Graph */}
-        <rect
-          x="420"
-          y="104"
-          width="156"
-          height="148"
-          rx="14"
-          fill="#FFFFFF"
-          stroke="#E9EAEE"
-          className="dark:fill-[#141820] dark:stroke-[#2A3140]"
-        />
-        <rect x="434" y="118" width="68" height="6" rx="3" fill="#69717C" />
-        <rect x="434" y="131" width="92" height="11" rx="3" fill="#20242B" className="dark:fill-[#F3F5F8]" />
-        {/* Grid lines */}
-        <line x1="434" y1="168" x2="562" y2="168" stroke="#E9EAEE" strokeDasharray="3 3" className="dark:stroke-[#2A3140]" />
-        <line x1="434" y1="196" x2="562" y2="196" stroke="#E9EAEE" strokeDasharray="3 3" className="dark:stroke-[#2A3140]" />
-        <line x1="434" y1="224" x2="562" y2="224" stroke="#E9EAEE" strokeDasharray="3 3" className="dark:stroke-[#2A3140]" />
-        {/* Area under line */}
-        <path
-          d="M434 224 L434 212 C456 206, 468 188, 488 192 C508 196, 520 166, 540 162 L562 152 L562 224 Z"
-          fill="url(#heroAreaGrad)"
-        />
-        {/* Smooth Growth Curve */}
-        <path
-          d="M434 212 C456 206, 468 188, 488 192 C508 196, 520 166, 540 162 L562 152"
-          stroke="#E62117"
-          strokeWidth="3"
-          strokeLinecap="round"
-          fill="none"
-        />
-        <circle cx="562" cy="152" r="4.5" fill="#E62117" stroke="#FFFFFF" strokeWidth="2" />
-
-        {/* Bottom Panel: Video Editing Timeline + Secondary Thumbnails */}
-        <rect
-          x="180"
-          y="264"
-          width="396"
-          height="124"
-          rx="14"
-          fill="#F8F9FB"
-          stroke="#E9EAEE"
-          className="dark:fill-[#141820] dark:stroke-[#2A3140]"
-        />
-        {/* Timeline Header */}
-        <rect x="194" y="276" width="84" height="6" rx="3" fill="#20242B" className="dark:fill-[#F3F5F8]" />
-        <rect x="506" y="275" width="56" height="8" rx="4" fill="#E9EAEE" className="dark:fill-[#2A3140]" />
-
-        {/* Timeline ruler ticks */}
-        <g stroke="#CBD1DC" strokeWidth="1.5" className="dark:stroke-[#3A4356]">
-          <line x1="196" y1="294" x2="562" y2="294" />
-          <line x1="210" y1="290" x2="210" y2="298" />
-          <line x1="260" y1="290" x2="260" y2="298" />
-          <line x1="310" y1="290" x2="310" y2="298" />
-          <line x1="360" y1="290" x2="360" y2="298" />
-          <line x1="410" y1="290" x2="410" y2="298" />
-          <line x1="460" y1="290" x2="460" y2="298" />
-          <line x1="510" y1="290" x2="510" y2="298" />
+        {/* Silver Creator Play Plaque (right side) */}
+        <g transform="rotate(6 540 265)">
+          <rect x="488" y="186" width="100" height="150" rx="14" fill="url(#plaqueGrad)" stroke="#FFFFFF" strokeWidth="2" strokeOpacity="0.7" />
+          <rect x="498" y="196" width="80" height="130" rx="9" fill="#CBD5E1" fillOpacity="0.35" />
+          <rect x="514" y="216" width="48" height="33" rx="8" fill="#1E293B" />
+          <path d="M532 224 L547 232.5 L532 241 Z" fill="#FFFFFF" />
+          <rect x="512" y="266" width="52" height="5" rx="2.5" fill="#475569" />
+          <rect x="506" y="280" width="64" height="16" rx="4" fill="#FF0033" />
+          <path d="M515 284 L521 288 L515 292 Z" fill="#FFFFFF" />
+          <rect x="526" y="286" width="36" height="4" rx="2" fill="#FFFFFF" />
+          <rect x="506" y="302" width="64" height="12" rx="4" fill="#334155" />
         </g>
 
-        {/* Video Track 1 clips */}
-        <rect x="196" y="306" width="112" height="26" rx="7" fill="url(#heroRedGrad)" />
-        <rect x="206" y="316" width="54" height="5" rx="2.5" fill="#FFFFFF" fillOpacity="0.9" />
-        <rect x="314" y="306" width="144" height="26" rx="7" fill="url(#thumb2Grad)" />
-        <rect x="326" y="316" width="76" height="5" rx="2.5" fill="#FFFFFF" fillOpacity="0.85" />
-        <rect x="464" y="306" width="96" height="26" rx="7" fill="#FF7770" />
-        <rect x="476" y="316" width="44" height="5" rx="2.5" fill="#FFFFFF" fillOpacity="0.9" />
+        {/* Laptop with YouTube Analytics Dashboard (center anchor) */}
+        <g transform="rotate(-4 340 205)">
+          {/* Laptop Lid */}
+          <rect x="200" y="84" width="290" height="198" rx="16" fill="#0B1126" stroke="#00C8FF" strokeWidth="2.5" strokeOpacity="0.85" />
+          <rect x="212" y="96" width="266" height="174" rx="10" fill="url(#lapScreen)" />
+          {/* Top gloss streak */}
+          <path d="M212 106 L340 96 L212 190 Z" fill="#FFFFFF" fillOpacity="0.06" />
 
-        {/* Audio Waveform Track 2 */}
-        <rect x="196" y="340" width="364" height="28" rx="7" fill="#FFFFFF" stroke="#E9EAEE" className="dark:fill-[#1A1F29] dark:stroke-[#2A3140]" />
-        <g fill="#FF7770" fillOpacity="0.72">
-          <rect x="210" y="350" width="4" height="8" rx="2" />
-          <rect x="220" y="346" width="4" height="16" rx="2" />
-          <rect x="230" y="349" width="4" height="10" rx="2" />
-          <rect x="240" y="345" width="4" height="18" rx="2" />
-          <rect x="250" y="348" width="4" height="12" rx="2" />
-          <rect x="260" y="351" width="4" height="6" rx="2" />
-          <rect x="270" y="346" width="4" height="16" rx="2" />
-          <rect x="280" y="344" width="4" height="20" rx="2" />
-          <rect x="290" y="348" width="4" height="12" rx="2" />
-          <rect x="300" y="346" width="4" height="16" rx="2" />
-          <rect x="310" y="350" width="4" height="8" rx="2" />
-          <rect x="320" y="345" width="4" height="18" rx="2" />
-          <rect x="330" y="347" width="4" height="14" rx="2" />
-          <rect x="340" y="349" width="4" height="10" rx="2" />
-          <rect x="350" y="344" width="4" height="20" rx="2" />
-          <rect x="360" y="347" width="4" height="14" rx="2" />
-          <rect x="370" y="350" width="4" height="8" rx="2" />
-          <rect x="380" y="346" width="4" height="16" rx="2" />
-          <rect x="390" y="348" width="4" height="12" rx="2" />
-          <rect x="400" y="345" width="4" height="18" rx="2" />
-          <rect x="410" y="349" width="4" height="10" rx="2" />
-          <rect x="420" y="347" width="4" height="14" rx="2" />
-          <rect x="430" y="350" width="4" height="8" rx="2" />
-          <rect x="440" y="346" width="4" height="16" rx="2" />
-          <rect x="450" y="348" width="4" height="12" rx="2" />
-          <rect x="460" y="345" width="4" height="18" rx="2" />
-          <rect x="470" y="349" width="4" height="10" rx="2" />
-          <rect x="480" y="347" width="4" height="14" rx="2" />
-          <rect x="490" y="351" width="4" height="6" rx="2" />
-          <rect x="500" y="346" width="4" height="16" rx="2" />
-          <rect x="510" y="348" width="4" height="12" rx="2" />
-          <rect x="520" y="345" width="4" height="18" rx="2" />
-          <rect x="530" y="349" width="4" height="10" rx="2" />
-          <rect x="540" y="350" width="4" height="8" rx="2" />
+          {/* Big Glossy YouTube Play Card on screen */}
+          <rect x="242" y="136" width="122" height="84" rx="20" fill="url(#ytRed3d)" stroke="#FFFFFF" strokeOpacity="0.35" strokeWidth="1.5" />
+          <path d="M291 158 L325 178 L291 198 Z" fill="#FFFFFF" />
+
+          {/* Neon Bar Chart & Growth Arrow */}
+          <rect x="378" y="218" width="16" height="36" rx="4" fill="url(#barGrad)" />
+          <rect x="401" y="198" width="16" height="56" rx="4" fill="url(#barGrad)" />
+          <rect x="424" y="176" width="16" height="78" rx="4" fill="url(#barGrad)" />
+          <rect x="447" y="154" width="16" height="100" rx="4" fill="#FF1744" />
+          <path d="M366 212 C398 202, 424 176, 456 130" stroke="url(#growthArrow)" strokeWidth="7" strokeLinecap="round" fill="none" />
+          <polygon points="462,118 444,132 464,142" fill="#FFD166" />
+
+          {/* Floating Coin / Dollar Token */}
+          <circle cx="468" cy="112" r="14" fill="#FFB703" stroke="#FFF3B0" strokeWidth="2" />
+          <text x="468" y="117" textAnchor="middle" fill="#451A03" fontSize="14" fontWeight="800" fontFamily="JetBrains Mono, monospace">$</text>
+
+          {/* Laptop Keyboard Base */}
+          <path d="M196 286 L494 286 L536 334 L164 334 Z" fill="#1E293B" stroke="#00C8FF" strokeWidth="1.5" strokeOpacity="0.55" />
+          <path d="M210 296 L480 296 L502 320 L192 320 Z" fill="#0B1126" />
+          <rect x="312" y="324" width="66" height="6" rx="3" fill="#475569" />
         </g>
 
-        {/* Red Playhead needle */}
-        <line x1="336" y1="292" x2="336" y2="372" stroke="#E62117" strokeWidth="2" />
-        <polygon points="330,290 342,290 336,298" fill="#E62117" />
-
-        {/* Floating Creator Tool Icon 1: Top-left Thumbnail 16:9 frame */}
-        <g transform="translate(14, 92)">
-          <rect
-            width="64"
-            height="58"
-            rx="16"
-            fill="#FFFFFF"
-            stroke="#E9EAEE"
-            strokeWidth="1.5"
-            className="dark:fill-[#1F2532] dark:stroke-[#2F3748]"
-          />
-          <rect x="13" y="15" width="38" height="22" rx="5" fill="#FFF4F2" stroke="#E62117" strokeWidth="1.8" className="dark:fill-[#301719]" />
-          <circle cx="24" cy="23" r="3" fill="#FF7770" />
-          <path d="M18 33L27 25L34 31L40 26L46 33H18Z" fill="#E62117" />
-          <rect x="19" y="43" width="26" height="4" rx="2" fill="#9AA2AF" />
+        {/* Studio Condenser Microphone (left) */}
+        <g transform="translate(132, 128)">
+          <rect x="18" y="102" width="44" height="10" rx="5" fill="#1E293B" />
+          <rect x="34" y="88" width="12" height="18" fill="#475569" />
+          <rect x="10" y="0" width="60" height="90" rx="30" fill="#1E293B" stroke="#FF1744" strokeWidth="2.5" />
+          <g stroke="#CBD5E1" strokeOpacity="0.4" strokeWidth="2">
+            <line x1="20" y1="22" x2="60" y2="22" />
+            <line x1="16" y1="34" x2="64" y2="34" />
+            <line x1="16" y1="46" x2="64" y2="46" />
+            <line x1="20" y1="58" x2="60" y2="58" />
+          </g>
+          <rect x="23" y="64" width="34" height="18" rx="5" fill="#FF0033" />
+          <path d="M36 69 L45 73 L36 77 Z" fill="#FFFFFF" />
         </g>
 
-        {/* Floating Creator Tool Icon 2: Top-right Revenue/RPM Card */}
-        <g transform="translate(556, 128)">
-          <rect
-            width="68"
-            height="68"
-            rx="18"
-            fill="#FFFFFF"
-            stroke="#E9EAEE"
-            strokeWidth="1.5"
-            className="dark:fill-[#1F2532] dark:stroke-[#2F3748]"
-          />
-          <circle cx="34" cy="28" r="14" fill="#FFF4F2" className="dark:fill-[#301719]" />
-          <text
-            x="34"
-            y="33"
-            textAnchor="middle"
-            fill="#E62117"
-            fontSize="15"
-            fontWeight="700"
-            fontFamily="JetBrains Mono, monospace"
-          >
-            $
-          </text>
-          <rect x="16" y="49" width="36" height="5" rx="2.5" fill="#20242B" className="dark:fill-[#F3F5F8]" />
+        {/* Clapperboard (front left) */}
+        <g transform="translate(108, 260) rotate(-6)">
+          <rect x="0" y="22" width="102" height="72" rx="8" fill="#0F172A" stroke="#00C8FF" strokeWidth="2" />
+          <rect x="0" y="0" width="102" height="22" rx="5" fill="#FFFFFF" />
+          <polygon points="10,0 26,0 16,22 0,22" fill="#0F172A" />
+          <polygon points="42,0 58,0 48,22 32,22" fill="#0F172A" />
+          <polygon points="74,0 90,0 80,22 64,22" fill="#0F172A" />
+          <rect x="26" y="38" width="50" height="36" rx="8" fill="url(#ytRed3d)" />
+          <path d="M46 47 L60 56 L46 65 Z" fill="#FFFFFF" />
         </g>
 
-        {/* Floating Creator Tool Icon 3: Bottom-left Watch Time Clock */}
-        <g transform="translate(22, 316)">
-          <rect
-            width="64"
-            height="64"
-            rx="16"
-            fill="#FFFFFF"
-            stroke="#E9EAEE"
-            strokeWidth="1.5"
-            className="dark:fill-[#1F2532] dark:stroke-[#2F3748]"
-          />
-          <circle cx="32" cy="32" r="16" fill="#FFF4F2" stroke="#E62117" strokeWidth="2" className="dark:fill-[#301719]" />
-          <path d="M32 23V32L38 35" stroke="#E62117" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        {/* Mirrorless DSLR Camera (front center-left) */}
+        <g transform="translate(196, 268)">
+          <rect x="28" y="0" width="44" height="18" rx="6" fill="#334155" />
+          <rect x="0" y="14" width="112" height="78" rx="16" fill="#0F172A" stroke="#FF1744" strokeWidth="2" />
+          <circle cx="62" cy="54" r="30" fill="#1E293B" stroke="#CBD5E1" strokeWidth="3" />
+          <circle cx="62" cy="54" r="22" fill="url(#ytRed3d)" />
+          <path d="M56 44 L74 54 L56 64 Z" fill="#FFFFFF" />
+          <circle cx="18" cy="30" r="5" fill="#00F5FF" />
         </g>
 
-        {/* Floating Creator Tool Icon 4: Bottom-right Schedule Calendar */}
-        <g transform="translate(554, 326)">
-          <rect
-            width="66"
-            height="62"
-            rx="16"
-            fill="#FFFFFF"
-            stroke="#E9EAEE"
-            strokeWidth="1.5"
-            className="dark:fill-[#1F2532] dark:stroke-[#2F3748]"
-          />
-          <rect x="16" y="16" width="34" height="30" rx="6" fill="#FFF4F2" stroke="#E62117" strokeWidth="1.8" className="dark:fill-[#301719]" />
-          <path d="M16 25H50" stroke="#E62117" strokeWidth="1.8" />
-          <line x1="25" y1="12" x2="25" y2="19" stroke="#E62117" strokeWidth="2" strokeLinecap="round" />
-          <line x1="41" y1="12" x2="41" y2="19" stroke="#E62117" strokeWidth="2" strokeLinecap="round" />
-          <rect x="23" y="30" width="6" height="6" rx="1.5" fill="#E62117" />
-          <rect x="33" y="30" width="6" height="6" rx="1.5" fill="#FF7770" />
+        {/* Glossy Red Studio Headphones (front right) */}
+        <g transform="translate(396, 262)">
+          <path d="M18 52 C18 -2, 112 -2, 112 52" stroke="#FF1744" strokeWidth="14" strokeLinecap="round" fill="none" />
+          <path d="M18 52 C18 8, 112 8, 112 52" stroke="#FF6B81" strokeWidth="4" strokeLinecap="round" fill="none" />
+          <rect x="2" y="42" width="32" height="58" rx="14" fill="url(#ytRed3d)" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1.5" />
+          <rect x="96" y="42" width="32" height="58" rx="14" fill="url(#ytRed3d)" stroke="#FFFFFF" strokeOpacity="0.4" strokeWidth="1.5" />
+          <path d="M108 62 L119 71 L108 80 Z" fill="#FFFFFF" />
+        </g>
+
+        {/* Small Desk Plant (far right) */}
+        <g transform="translate(592, 290)">
+          <rect x="10" y="34" width="30" height="30" rx="6" fill="#E2E8F0" />
+          <path d="M25 34 C12 20, 8 10, 18 4 C24 14, 25 22, 25 34 Z" fill="#22C55E" />
+          <path d="M25 34 C38 20, 44 10, 34 4 C28 14, 26 22, 25 34 Z" fill="#4ADE80" />
+          <path d="M25 34 C22 18, 24 6, 26 0 C28 8, 27 20, 25 34 Z" fill="#16A34A" />
         </g>
       </svg>
     </div>

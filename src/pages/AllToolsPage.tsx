@@ -1,43 +1,38 @@
-import React, { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
-import { TOOLS, filterAndSortTools } from '../data/tools';
-import { getCountryBySlug } from '../data/countries';
+import React, { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import {
+  TOOLS,
+  filterAndSortTools,
+  type ContentType,
+  type FilterCategory,
+  type SortOption,
+  type ToolType,
+} from '../data/tools';
+import { useSEO } from '../hooks/useSEO';
 import { useCountryPreference } from '../hooks/useCountryPreference';
 import { ToolCard } from '../components/ToolCard';
 import {
   ToolDiscoveryFilterBar,
   type DiscoveryFilterState,
 } from '../components/ToolDiscoveryFilterBar';
-import { useSEO } from '../hooks/useSEO';
 import { AdsterraBanner, AdsterraNativeBanner } from '../components/AdUnit';
 
 export const AllToolsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { preferredCountry, remember, setPreferredCountry, toggleRemember } =
-    useCountryPreference();
+  const { remember, toggleRemember } = useCountryPreference();
 
-  const initialQuery = searchParams.get('q') || '';
-  const paramCountry = searchParams.get('country');
-  const initialCountry =
-    paramCountry && getCountryBySlug(paramCountry)
-      ? paramCountry
-      : remember
-      ? preferredCountry
-      : 'all';
-
-  const [filters, setFilters] = useState<DiscoveryFilterState>({
-    query: initialQuery,
-    country: initialCountry,
-    filterCategory: 'all',
-    toolType: 'all',
-    contentType: 'all',
-    sort: 'relevant',
-  });
+  const filters: DiscoveryFilterState = {
+    query: searchParams.get('q') || '',
+    country: searchParams.get('country') || 'all',
+    filterCategory: (searchParams.get('category') as FilterCategory) || 'all',
+    toolType: (searchParams.get('type') as ToolType | 'all') || 'all',
+    contentType: (searchParams.get('content') as ContentType | 'all') || 'all',
+    sort: (searchParams.get('sort') as SortOption) || 'relevant',
+  };
 
   useSEO({
-    title: `All YouTube Creator Tools — ${TOOLS.length} Free Online Calculators & Generators`,
-    description: `Browse all ${TOOLS.length} free YouTube tools on RajYouTubeBox: SEO title, description, tag, hashtag, and chapter generators, thumbnail preview & checker, earnings, RPM/CPM, Shorts planner, and upload tools.`,
+    title: `All ${TOOLS.length} YouTube Creator Tools — Free Browser Directory`,
+    description: `Browse, search, and filter all ${TOOLS.length} free browser-based YouTube creator tools across 15 categories and 10 global markets.`,
     path: '/tools',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -45,123 +40,77 @@ export const AllToolsPage: React.FC = () => {
     ],
   });
 
-  const handleFilterChange = (next: Partial<DiscoveryFilterState>) => {
+  const handleChange = (next: Partial<DiscoveryFilterState>) => {
     const merged = { ...filters, ...next };
-    setFilters(merged);
-    if (next.country !== undefined) {
-      setPreferredCountry(next.country);
-    }
-
-    const params: Record<string, string> = {};
-    if (merged.query.trim()) params.q = merged.query.trim();
-    if (merged.country !== 'all') params.country = merged.country;
+    const params = new URLSearchParams();
+    if (merged.query.trim()) params.set('q', merged.query);
+    if (merged.country !== 'all') params.set('country', merged.country);
+    if (merged.filterCategory !== 'all') params.set('category', merged.filterCategory);
+    if (merged.toolType !== 'all') params.set('type', merged.toolType);
+    if (merged.contentType !== 'all') params.set('content', merged.contentType);
+    if (merged.sort !== 'relevant') params.set('sort', merged.sort);
     setSearchParams(params, { replace: true });
   };
 
-  const handleClearAll = () => {
-    setFilters({
-      query: '',
-      country: 'all',
-      filterCategory: 'all',
-      toolType: 'all',
-      contentType: 'all',
-      sort: 'relevant',
-    });
-    setSearchParams({}, { replace: true });
-  };
+  const handleClearAll = () => setSearchParams({}, { replace: true });
 
-  const results = useMemo(() => filterAndSortTools(filters), [filters]);
-  const activeCountry = useMemo(
-    () => (filters.country !== 'all' ? getCountryBySlug(filters.country) : undefined),
-    [filters.country]
-  );
+  const filteredTools = useMemo(() => filterAndSortTools(filters), [filters]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex items-center gap-1.5 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-          <li>
-            <Link to="/" className="hover:text-[#FF0033] dark:hover:text-[#FF4D6A]">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">
-            <ChevronRight className="w-3.5 h-3.5" />
-          </li>
-          <li aria-current="page" className="font-medium text-[#171717] dark:text-[#F5F5F5]">
-            All Tools
-          </li>
-        </ol>
-      </nav>
-
-      <div className="max-w-3xl mb-8">
-        <p className="text-xs font-semibold text-[#FF0033] dark:text-[#FF4D6A] mb-2">
-          Complete Creator Directory · {TOOLS.length} Free Published Tools
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <header className="mb-8">
+        <p className="text-xs font-black uppercase tracking-[0.22em] text-[#FF0033] dark:text-[#00F5FF]">
+          Complete Creator Directory · {TOOLS.length} Live Utilities
         </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#171717] dark:text-[#F5F5F5]">
+        <h1 className="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-[#0F172A] dark:text-white">
           All YouTube Creator Tools
         </h1>
-        <p className="mt-2.5 text-[15px] text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed">
-          Filter across 10 countries, 12 categories, tool types, and video formats—or search
-          instantly by keyword and creator workflow.
+        <p className="mt-2 text-sm sm:text-base text-[#475569] dark:text-[#CBD5E1]/85 max-w-2xl">
+          Every calculator, generator, analyzer, planner, and checker runs directly in your browser with zero sign-up required.
         </p>
-      </div>
+      </header>
 
       <div className="mb-8">
         <ToolDiscoveryFilterBar
           filters={filters}
-          resultCount={results.length}
+          resultCount={filteredTools.length}
           totalCount={TOOLS.length}
-          onChange={handleFilterChange}
+          onChange={handleChange}
           onClearAll={handleClearAll}
           rememberCountry={remember}
-          onToggleRememberCountry={() => toggleRemember()}
+          onToggleRememberCountry={() => toggleRemember(!remember)}
+          defaultExpanded
         />
       </div>
 
-      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_176px] xl:gap-8 items-start">
-        <div className="min-w-0">
-          {results.length === 0 ? (
-            <div className="rounded-2xl bg-[#F5F5F5] dark:bg-[#171717] border border-[#E5E7EB] dark:border-[#262626] p-12 text-center">
-              <p className="text-base font-semibold text-[#171717] dark:text-[#F5F5F5]">
-                No matching tools found
-              </p>
-              <p className="mt-1.5 text-sm text-[#6B7280] dark:text-[#9CA3AF]">
-                Try searching for title generator, tags, earnings, thumbnail, shorts, or upload
-                time.
-              </p>
-              <button
-                type="button"
-                onClick={handleClearAll}
-                className="mt-4 px-4 py-2 rounded-xl bg-[#FF0033] text-white text-xs font-semibold hover:bg-[#B91C1C]"
-              >
-                Show All {TOOLS.length} Tools
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {results.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} currency={activeCountry?.currency} />
-              ))}
-            </div>
-          )}
+      {filteredTools.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+          {filteredTools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
         </div>
-
-        {/* Desktop Sidebar 160x300 */}
-        <div className="hidden xl:block sticky top-24">
-          <AdsterraBanner slot="160x300" mediaQuery="(min-width: 1280px)" />
+      ) : (
+        <div className="glass-panel rounded-3xl p-12 text-center mb-12">
+          <p className="text-lg font-extrabold text-[#0F172A] dark:text-white">
+            No matching YouTube tools found
+          </p>
+          <p className="mt-2 text-sm text-[#475569] dark:text-[#CBD5E1]/80">
+            Try removing one or more filters or searching with a broader term.
+          </p>
+          <button
+            type="button"
+            onClick={handleClearAll}
+            className="mt-5 px-6 py-2.5 rounded-full btn-neon-red text-xs font-bold"
+          >
+            Clear All Filters
+          </button>
         </div>
-      </div>
+      )}
 
-      {/* Mobile 320x50 Banner below tools directory */}
-      <div className="md:hidden mt-10 flex justify-center">
-        <AdsterraBanner slot="320x50" mediaQuery="(max-width: 767px)" />
+      <div className="my-10 flex justify-center">
+        <AdsterraBanner slot="300x250" />
       </div>
-
-      {/* Native Banner below directory */}
-      <div className="mt-12">
-        <AdsterraNativeBanner />
-      </div>
+      <AdsterraNativeBanner />
     </div>
   );
 };

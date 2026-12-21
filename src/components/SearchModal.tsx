@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { filterAndSortTools, getSearchSuggestions } from '../data/tools';
+import { filterAndSortTools, getCategoryById, getSearchSuggestions } from '../data/tools';
 import { getCountryBySlug } from '../data/countries';
 import { getSavedCountryPreference } from '../hooks/useCountryPreference';
+import { CircularOrb } from './CircularOrb';
 import { ToolIcon } from './ToolIcon';
 
 interface SearchModalProps {
@@ -25,7 +26,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   }, [isOpen]);
 
   const results = useMemo(() => filterAndSortTools({ query, sort: 'relevant' }), [query]);
-  const suggestions = useMemo(() => getSearchSuggestions(query, 5), [query]);
+  const suggestions = useMemo(() => getSearchSuggestions(query, 6), [query]);
 
   useEffect(() => {
     if (isOpen) {
@@ -36,9 +37,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
+      if (e.key === 'Escape' && isOpen) onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -57,32 +56,32 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 backdrop-blur-xs px-4 pt-16 sm:pt-24"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#050711]/75 backdrop-blur-sm px-4 pt-16 sm:pt-24"
       role="dialog"
       aria-modal="true"
       aria-label="Search YouTube tools"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-[#171717] border border-[#E5E7EB] dark:border-[#262626] shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#080D24] border border-slate-200 dark:border-[#FF1744]/40 shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E5E7EB] dark:border-[#262626]">
-          <Search className="w-5 h-5 text-[#6B7280] dark:text-[#9CA3AF] shrink-0" />
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-200 dark:border-white/10">
+          <Search className="w-5 h-5 text-[#FF0033] dark:text-[#FF5E7E] shrink-0" />
           <input
             ref={inputRef}
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search YouTube tools, video SEO, thumbnails, channel growth..."
-            className="w-full bg-transparent text-[15px] text-[#171717] dark:text-[#F5F5F5] placeholder:text-[#6B7280] dark:placeholder:text-[#9CA3AF] focus:outline-none"
+            placeholder="Search YouTube tools, calculators or categories..."
+            className="w-full bg-transparent text-[15px] text-[#0F172A] dark:text-white placeholder:text-slate-400 dark:placeholder:text-[#CBD5E1]/60 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="p-1 rounded-lg text-[#6B7280] hover:text-[#FF0033] transition-colors"
+              className="p-1 rounded-full text-slate-400 hover:text-[#FF1744]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -91,22 +90,21 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="p-1.5 rounded-lg text-[#6B7280] hover:text-[#171717] hover:bg-[#F5F5F5] dark:text-[#9CA3AF] dark:hover:text-white dark:hover:bg-[#262626] transition-colors"
+            className="p-1.5 rounded-full text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Quick suggestions */}
         {suggestions.length > 0 && !query.trim() && (
-          <div className="px-4 py-2.5 border-b border-[#E5E7EB] dark:border-[#262626] flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-[#6B7280] dark:text-[#9CA3AF] mr-1">Popular:</span>
+          <div className="px-5 py-3 border-b border-slate-200 dark:border-white/10 flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="text-slate-500 dark:text-[#00F5FF] font-bold mr-1">Popular:</span>
             {suggestions.map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => setQuery(s)}
-                className="px-2.5 py-1 rounded-lg bg-[#F5F5F5] dark:bg-[#262626] text-[#171717] dark:text-[#F5F5F5] hover:text-[#FF0033] transition-colors"
+                className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-[#0F172A] dark:text-white hover:bg-[#FF0033] hover:text-white transition-colors"
               >
                 {s}
               </button>
@@ -114,45 +112,48 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
           </div>
         )}
 
-        <div className="max-h-[60vh] overflow-y-auto p-2">
+        <div className="max-h-[60vh] overflow-y-auto p-2.5">
           {results.length === 0 ? (
             <div className="px-4 py-10 text-center">
-              <p className="text-sm font-medium text-[#171717] dark:text-[#F5F5F5]">
+              <p className="text-sm font-bold text-[#0F172A] dark:text-white">
                 No tools matched &ldquo;{query}&rdquo;
               </p>
-              <p className="mt-1 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-                Try searching for title generator, tags, earnings, thumbnail, shorts, or upload time.
+              <p className="mt-1 text-xs text-slate-500 dark:text-[#CBD5E1]/75">
+                Try searching for earnings, views, tags, hashtag, CTR, SRT, banner, or shorts.
               </p>
             </div>
           ) : (
-            <ul className="divide-y divide-[#E5E7EB]/70 dark:divide-[#262626]/70">
-              {results.map((tool) => (
-                <li key={tool.id}>
-                  <button
-                    type="button"
-                    onClick={() => handleSelect(tool.path, tool.id)}
-                    className="w-full flex items-center justify-between gap-4 px-3.5 py-3 text-left rounded-xl hover:bg-[#FFF4F2] dark:hover:bg-[#2A1516] transition-colors group"
-                  >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <span className="w-9 h-9 rounded-xl bg-[#FFF4F2] dark:bg-[#2B1719] text-[#FF0033] dark:text-[#FF4D6A] flex items-center justify-center shrink-0">
-                        <ToolIcon name={tool.iconName} className="w-4 h-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#171717] dark:text-[#F5F5F5] truncate">
-                          {tool.name}
-                        </p>
-                        <p className="text-xs text-[#6B7280] dark:text-[#9CA3AF] truncate">
-                          {tool.categoryName} · {tool.toolType.charAt(0).toUpperCase() + tool.toolType.slice(1)} · Worldwide
-                          {savedCountry && CURRENCY_AWARE_TOOL_IDS.has(tool.id)
-                            ? ` (${savedCountry.currency})`
-                            : ''}
-                        </p>
+            <ul className="space-y-1">
+              {results.map((tool) => {
+                const cat = getCategoryById(tool.category);
+                return (
+                  <li key={tool.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleSelect(tool.path, tool.id)}
+                      className="w-full flex items-center justify-between gap-4 px-3 py-2.5 text-left rounded-2xl hover:bg-slate-100 dark:hover:bg-white/8 transition-colors group"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <CircularOrb accent={tool.accent || cat?.accent || 'red'} size="sm">
+                          <ToolIcon name={tool.iconName} className="w-5 h-5" />
+                        </CircularOrb>
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-[#0F172A] dark:text-white truncate group-hover:text-[#FF0033] dark:group-hover:text-[#00F5FF]">
+                            {tool.name}
+                          </p>
+                          <p className="text-xs text-slate-500 dark:text-[#CBD5E1]/70 truncate">
+                            {tool.categoryName} · {tool.toolType.charAt(0).toUpperCase() + tool.toolType.slice(1)}
+                            {savedCountry && CURRENCY_AWARE_TOOL_IDS.has(tool.id)
+                              ? ` · ${savedCountry.currency}`
+                              : ''}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-[#6B7280] group-hover:text-[#FF0033] dark:group-hover:text-[#FF4D6A] shrink-0 transition-transform group-hover:translate-x-0.5" />
-                  </button>
-                </li>
-              ))}
+                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#FF1744] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
