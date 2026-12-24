@@ -3,9 +3,12 @@ import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
-import { CountryPage } from './pages/CountryPage';
+import { GuidesPage } from './pages/GuidesPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
+import { NetworkPage } from './pages/NetworkPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import { AboutPage } from './pages/AboutPage';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
@@ -64,7 +67,9 @@ export default function App() {
           <Route path="/tools" element={<AllToolsPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/categories/:slug" element={<CategoriesPage />} />
-          <Route path="/country/:slug" element={<CountryPage />} />
+          <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/guides/:slug" element={<GuideDetailPage />} />
+          <Route path="/network" element={<NetworkPage />} />
           <Route path="/saved" element={<SavedToolsPage />} />
 
           {/* Existing 10 Core Tool Routes */}
@@ -112,6 +117,7 @@ export default function App() {
 
           {/* Platform & Legal Pages */}
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/about-founder" element={<AboutFounderPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />

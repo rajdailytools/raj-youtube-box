@@ -8,9 +8,12 @@ export interface BreadcrumbItem {
 
 export interface SEOOptions {
   title: string;
+  rawTitle?: boolean;
   description: string;
   path: string;
-  type?: 'website' | 'article';
+  type?: 'website' | 'article' | 'profile';
+  image?: string;
+  robots?: string;
   breadcrumbs?: BreadcrumbItem[];
   softwareApplication?: {
     name: string;
@@ -18,6 +21,7 @@ export interface SEOOptions {
     category: string;
   };
   faqs?: Array<{ question: string; answer: string }>;
+  extraSchemas?: Array<{ id: string; data: object }>;
 }
 
 function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
@@ -28,6 +32,11 @@ function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
     document.head.appendChild(el);
   }
   el.setAttribute('content', content);
+}
+
+function removeMetaTag(attr: 'name' | 'property', key: string) {
+  const el = document.querySelector(`meta[${attr}="${key}"]`);
+  if (el) el.remove();
 }
 
 function setCanonical(href: string) {
@@ -49,6 +58,7 @@ function setJsonLd(id: string, data: object | null) {
   const script = (existing as HTMLScriptElement | null) || document.createElement('script');
   script.id = id;
   script.type = 'application/ld+json';
+  script.setAttribute('data-route-schema', 'true');
   script.textContent = JSON.stringify(data);
   if (!existing) {
     document.head.appendChild(script);
@@ -57,26 +67,48 @@ function setJsonLd(id: string, data: object | null) {
 
 export function useSEO({
   title,
+  rawTitle = false,
   description,
   path,
   type = 'website',
+  image,
+  robots = 'index, follow',
   breadcrumbs,
   softwareApplication,
   faqs,
+  extraSchemas,
 }: SEOOptions) {
   useEffect(() => {
-    const fullTitle = title.includes(SITE_CONFIG.name) ? title : `${title} | ${SITE_CONFIG.name}`;
+    const fullTitle = rawTitle
+      ? title
+      : title.includes(SITE_CONFIG.name)
+        ? title
+        : `${title} | ${SITE_CONFIG.name}`;
     const canonicalUrl = buildCanonicalUrl(path);
+    const resolvedImage = image
+      ? image.startsWith('http')
+        ? image
+        : buildCanonicalUrl(image)
+      : undefined;
 
     document.title = fullTitle;
     setCanonical(canonicalUrl);
 
     setMetaTag('name', 'description', description);
+    setMetaTag('name', 'robots', robots);
     setMetaTag('property', 'og:type', type);
     setMetaTag('property', 'og:site_name', SITE_CONFIG.name);
     setMetaTag('property', 'og:title', fullTitle);
     setMetaTag('property', 'og:description', description);
     setMetaTag('property', 'og:url', canonicalUrl);
+
+    if (resolvedImage) {
+      setMetaTag('property', 'og:image', resolvedImage);
+      setMetaTag('name', 'twitter:image', resolvedImage);
+    } else {
+      removeMetaTag('property', 'og:image');
+      removeMetaTag('name', 'twitter:image');
+    }
 
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', fullTitle);
@@ -116,6 +148,7 @@ export function useSEO({
         publisher: {
           '@type': 'Organization',
           name: SITE_CONFIG.networkName,
+          url: SITE_CONFIG.parentNetworkUrl,
         },
       });
     } else {
@@ -138,5 +171,22 @@ export function useSEO({
     } else {
       setJsonLd('route-faq-schema', null);
     }
-  }, [title, description, path, type, breadcrumbs, softwareApplication, faqs]);
+
+    // Clear previous extra route schemas before adding new ones
+    document.querySelectorAll('script[data-extra-schema="true"]').forEach((el) => el.remove());
+    if (extraSchemas && extraSchemas.length > 0) {
+      extraSchemas.forEach(({ id, data }) => {
+        const script = document.createElement('script');
+        script.id = id;
+        script.type = 'application/ld+json';
+        script.setAttribute('data-extra-schema', 'true');
+        script.textContent = JSON.stringify(data);
+        document.head.appendChild(script);
+      });
+    }
+
+    return () => {
+      document.querySelectorAll('script[data-extra-schema="true"]').forEach((el) => el.remove());
+    };
+  }, [title, rawTitle, description, path, type, image, robots, breadcrumbs, softwareApplication, faqs, extraSchemas]);
 }

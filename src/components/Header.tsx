@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
-  BarChart3,
-  DollarSign,
-  Globe,
+  Bookmark,
+  BookOpen,
   Heart,
+  Home,
+  Info,
   LayoutGrid,
   Menu,
   Moon,
   Search,
-  Sparkles,
   Sun,
-  TrendingUp,
-  Video,
+  User,
+  Wrench,
   X,
 } from 'lucide-react';
 import { Logo } from './Logo';
@@ -27,50 +27,52 @@ interface HeaderProps {
 
 const DRAWER_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'All Tools', to: '/tools' },
+  { label: 'Tools', to: '/tools' },
   { label: 'Categories', to: '/categories' },
+  { label: 'Guides', to: '/guides' },
+  { label: 'About', to: '/about' },
+  { label: 'Founder', to: '/about-founder' },
+  { label: 'Network', to: '/network' },
   { label: 'Saved Tools', to: '/saved' },
-  { label: 'Countries (10)', to: '/#countries' },
-  { label: 'About & Founder', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
 
 const SHORTCUTS = [
   {
-    label: 'YouTube Tools',
-    to: '/tools',
-    icon: Video,
+    label: 'Home',
+    to: '/',
+    icon: Home,
     color: 'text-[#FF1744]',
   },
   {
-    label: 'Channel Growth',
-    to: '/categories/channel-growth',
-    icon: TrendingUp,
+    label: 'Tools',
+    to: '/tools',
+    icon: Wrench,
     color: 'text-[#00C8FF]',
   },
   {
-    label: 'SEO & Analytics',
-    to: '/categories/video-seo',
-    icon: BarChart3,
-    color: 'text-[#FF4D6A]',
-  },
-  {
-    label: 'Monetization',
-    to: '/categories/monetization',
-    icon: DollarSign,
-    color: 'text-[#A020F0]',
-  },
-  {
-    label: 'Video Editing',
-    to: '/categories/video-editing',
-    icon: Sparkles,
-    color: 'text-[#00F5FF]',
-  },
-  {
-    label: 'More Tools',
+    label: 'Categories',
     to: '/categories',
     icon: LayoutGrid,
     color: 'text-[#38BDF8]',
+  },
+  {
+    label: 'Guides',
+    to: '/guides',
+    icon: BookOpen,
+    color: 'text-[#A020F0] dark:text-[#E879F9]',
+  },
+  {
+    label: 'About',
+    to: '/about',
+    icon: Info,
+    color: 'text-[#00F5FF]',
+  },
+  {
+    label: 'Saved Tools',
+    to: '/saved',
+    icon: Bookmark,
+    color: 'text-[#FF4D6A]',
   },
 ];
 
@@ -80,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme, onOpenSear
 
   return (
     <header className="sticky top-0 z-40 w-full max-w-full glass-header border-b border-slate-200/80 dark:border-[#FF0033]/30 shadow-[0_6px_30px_-14px_rgba(0,200,255,0.22)]">
-      {/* Main Header Row */}
+      {/* Main Header Row (mobile-safe sizing down to 320px) */}
       <div className="w-full max-w-7xl mx-auto px-2 min-[390px]:px-3 sm:px-6 lg:px-8 h-14 min-[390px]:h-16 sm:h-[72px] flex items-center justify-between gap-1.5 min-[390px]:gap-2 sm:gap-3 min-w-0">
         {/* Left: Hamburger Menu Button */}
         <button
@@ -97,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme, onOpenSear
           )}
         </button>
 
-        {/* Center: Glossy 3D RajYouTubeBox Brand Lockup (fluid container, never pushes icons out) */}
+        {/* Center: Glossy 3D RajYouTubeBox Brand Lockup */}
         <div className="min-w-0 flex-1 flex items-center justify-center">
           <Link
             to="/"
@@ -155,31 +157,43 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme, onOpenSear
         </div>
       </div>
 
-      {/* Top Category Shortcuts Bar */}
+      {/* Main Navigation Bar (Home, Tools, Categories, Guides, About, Saved Tools) */}
       <div className="w-full max-w-full border-t border-slate-200/70 dark:border-[#00C8FF]/20 bg-slate-50/90 dark:bg-[#060917]/90">
         <nav
-          aria-label="Top category shortcuts"
+          aria-label="Primary navigation"
           className="w-full max-w-7xl mx-auto px-2 min-[390px]:px-3 sm:px-6 lg:px-8 h-10 sm:h-11 flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar"
         >
           {SHORTCUTS.map((item) => {
             const Icon = item.icon;
             return (
-              <Link
-                key={item.label}
+              <NavLink
+                key={item.to}
                 to={item.to}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 text-[#0F172A] dark:text-[#CBD5E1] hover:text-[#FF0033] dark:hover:text-white bg-white/80 dark:bg-[#080D24]/80 border border-slate-200 dark:border-white/12 hover:border-[#FF0033]/60 dark:hover:border-[#00C8FF]/60 transition-all"
+                end={item.to === '/'}
+                className={({ isActive }) =>
+                  `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 border transition-all ${
+                    isActive
+                      ? 'bg-[#FF0033] text-white border-[#FF1744] shadow-[0_0_14px_rgba(255,0,51,0.45)]'
+                      : 'text-[#0F172A] dark:text-[#CBD5E1] hover:text-[#FF0033] dark:hover:text-white bg-white/80 dark:bg-[#080D24]/80 border-slate-200 dark:border-white/12 hover:border-[#FF0033]/60 dark:hover:border-[#00C8FF]/60'
+                  }`
+                }
               >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${item.color}`} />
-                <span>{item.label}</span>
-              </Link>
+                {({ isActive }) => (
+                  <>
+                    <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : item.color}`} />
+                    <span>{item.label}</span>
+                  </>
+                )}
+              </NavLink>
             );
           })}
+
           <Link
-            to="/#countries"
+            to="/about-founder"
             className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 ml-auto text-[#475569] dark:text-[#00F5FF] hover:text-[#FF0033] dark:hover:text-white transition-colors"
           >
-            <Globe className="w-3.5 h-3.5" />
-            <span>10 Countries</span>
+            <User className="w-3.5 h-3.5" />
+            <span>Founder</span>
           </Link>
         </nav>
       </div>
@@ -191,7 +205,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme, onOpenSear
           role="dialog"
           aria-label="Site navigation menu"
         >
-          <nav className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
+          <nav className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-2">
             {DRAWER_LINKS.map((item) => (
               <NavLink
                 key={item.to}
@@ -199,7 +213,7 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme, onOpenSear
                 end={item.to === '/'}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `px-2.5 sm:px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap truncate transition-all border ${
+                  `px-2.5 sm:px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-center whitespace-nowrap truncate transition-all border ${
                     isActive
                       ? 'bg-[#FF0033] text-white border-[#FF1744] shadow-[0_0_18px_rgba(255,0,51,0.45)]'
                       : 'text-[#0F172A] dark:text-[#CBD5E1] border-slate-200 dark:border-white/10 hover:border-[#00C8FF]/60 hover:text-[#FF0033] dark:hover:text-white bg-slate-50 dark:bg-[#080D24]'

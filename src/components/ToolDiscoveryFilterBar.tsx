@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { COUNTRIES } from '../data/countries';
 import {
   CONTENT_TYPES,
   FILTER_CATEGORIES,
@@ -27,9 +26,6 @@ interface ToolDiscoveryFilterBarProps {
   totalCount: number;
   onChange: (next: Partial<DiscoveryFilterState>) => void;
   onClearAll: () => void;
-  hideCountrySelect?: boolean;
-  rememberCountry?: boolean;
-  onToggleRememberCountry?: () => void;
   defaultExpanded?: boolean;
 }
 
@@ -39,9 +35,6 @@ export const ToolDiscoveryFilterBar: React.FC<ToolDiscoveryFilterBarProps> = ({
   totalCount,
   onChange,
   onClearAll,
-  hideCountrySelect = false,
-  rememberCountry = false,
-  onToggleRememberCountry,
   defaultExpanded = false,
 }) => {
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -56,14 +49,6 @@ export const ToolDiscoveryFilterBar: React.FC<ToolDiscoveryFilterBarProps> = ({
         key: 'query',
         label: `Search: "${filters.query.trim()}"`,
         clear: () => onChange({ query: '' }),
-      });
-    }
-    if (!hideCountrySelect && filters.country !== 'all') {
-      const c = COUNTRIES.find((item) => item.slug === filters.country);
-      chips.push({
-        key: 'country',
-        label: `Country: ${c ? `${c.flag} ${c.shortName}` : filters.country}`,
-        clear: () => onChange({ country: 'all' }),
       });
     }
     if (filters.filterCategory !== 'all') {
@@ -99,7 +84,7 @@ export const ToolDiscoveryFilterBar: React.FC<ToolDiscoveryFilterBarProps> = ({
       });
     }
     return chips;
-  }, [filters, hideCountrySelect, onChange]);
+  }, [filters, onChange]);
 
   const filterSelectClass =
     'w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#050711]/85 text-xs sm:text-sm text-[#0F172A] dark:text-white focus:border-[#00C8FF] outline-none';
@@ -176,35 +161,10 @@ export const ToolDiscoveryFilterBar: React.FC<ToolDiscoveryFilterBarProps> = ({
         </button>
       </div>
 
-      {/* Expandable Combined Filters Panel */}
+      {/* Expandable Combined Filters Panel (no global country selector) */}
       {filtersOpen && (
         <div className="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
-          <div
-            className={`grid grid-cols-1 sm:grid-cols-2 ${
-              hideCountrySelect ? 'lg:grid-cols-4' : 'lg:grid-cols-5'
-            } gap-3`}
-          >
-            {!hideCountrySelect && (
-              <div>
-                <label htmlFor="flt-country" className="block text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1] mb-1">
-                  Country
-                </label>
-                <select
-                  id="flt-country"
-                  value={filters.country}
-                  onChange={(e) => onChange({ country: e.target.value })}
-                  className={filterSelectClass}
-                >
-                  <option value="all">All Countries (10)</option>
-                  {COUNTRIES.map((c) => (
-                    <option key={c.slug} value={c.slug}>
-                      {c.flag} {c.shortName} ({c.currency})
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
               <label htmlFor="flt-cat" className="block text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1] mb-1">
                 Category
@@ -297,28 +257,15 @@ export const ToolDiscoveryFilterBar: React.FC<ToolDiscoveryFilterBarProps> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
-              {!hideCountrySelect && onToggleRememberCountry && (
-                <label className="inline-flex items-center gap-1.5 font-medium text-[#475569] dark:text-[#CBD5E1] cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={rememberCountry}
-                    onChange={onToggleRememberCountry}
-                    className="w-3.5 h-3.5 accent-[#FF0033] rounded"
-                  />
-                  <span>Remember My Country</span>
-                </label>
-              )}
-              {activeChips.length > 0 && (
-                <button
-                  type="button"
-                  onClick={onClearAll}
-                  className="font-bold text-[#FF0033] dark:text-[#FF5E7E] hover:underline"
-                >
-                  Clear All Filters
-                </button>
-              )}
-            </div>
+            {activeChips.length > 0 && (
+              <button
+                type="button"
+                onClick={onClearAll}
+                className="font-bold text-[#FF0033] dark:text-[#FF5E7E] hover:underline"
+              >
+                Clear All Filters
+              </button>
+            )}
           </div>
         </div>
       )}

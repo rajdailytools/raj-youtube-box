@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bookmark, Globe, Home, LayoutGrid, Wrench } from 'lucide-react';
+import { Bookmark, BookOpen, Home, LayoutGrid, Wrench } from 'lucide-react';
 import { useSavedTools } from '../hooks/useSavedTools';
 
 const ITEMS = [
   { label: 'Home', to: '/', icon: Home, match: (p: string) => p === '/' },
   { label: 'Tools', to: '/tools', icon: Wrench, match: (p: string) => p.startsWith('/tools') },
   { label: 'Categories', to: '/categories', icon: LayoutGrid, match: (p: string) => p.startsWith('/categories') },
-  { label: 'Countries', to: '/#countries', icon: Globe, match: (p: string) => p.startsWith('/country') },
+  { label: 'Guides', to: '/guides', icon: BookOpen, match: (p: string) => p.startsWith('/guides') },
   { label: 'Saved', to: '/saved', icon: Bookmark, match: (p: string) => p === '/saved' },
 ];
 

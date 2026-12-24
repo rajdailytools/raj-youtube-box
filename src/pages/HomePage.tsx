@@ -2,7 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  BookOpen,
   ChevronRight,
+  Clock,
   Globe,
   Headphones,
   Layers,
@@ -22,11 +24,11 @@ import {
   getCategoryById,
   getFeaturedTools,
 } from '../data/tools';
+import { GUIDES, getGuideCategoryById } from '../data/guides';
 import { useSEO } from '../hooks/useSEO';
-import { useCountryPreference } from '../hooks/useCountryPreference';
 import { HeroIllustration } from '../components/HeroIllustration';
 import { CategoryCarousel } from '../components/CategoryCarousel';
-import { CountryGrid } from '../components/CountryGrid';
+import { NetworkSection } from '../components/NetworkSection';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { NEON_ORB_STYLES } from '../components/CircularOrb';
@@ -38,9 +40,6 @@ import { FaqAccordion } from '../components/FaqAccordion';
 import { AdsterraBanner, AdsterraNativeBanner } from '../components/AdUnit';
 
 export const HomePage: React.FC = () => {
-  const { preferredCountry, remember, setPreferredCountry, toggleRemember, clearPreference } =
-    useCountryPreference();
-
   const [filters, setFilters] = useState<DiscoveryFilterState>({
     query: '',
     country: 'all',
@@ -51,8 +50,8 @@ export const HomePage: React.FC = () => {
   });
 
   useSEO({
-    title: 'RajYouTubeBox — All-in-One YouTube Tools Platform',
-    description: `Explore ${TOOLS.length} free browser-based YouTube creator tools, earnings calculators, SEO generators, thumbnail checkers, and Shorts utilities across 15 categories and 10 countries.`,
+    title: 'RajYouTubeBox — YouTube Creator Tools & Resources',
+    description: `Create smarter, optimize better, and grow your channel with ${TOOLS.length} free browser-based YouTube creator tools, calculators, SEO generators, and practical creator guides. Part of RajToolBox Network.`,
     path: '/',
     faqs: HOMEPAGE_FAQS,
   });
@@ -195,8 +194,6 @@ export const HomePage: React.FC = () => {
               totalCount={TOOLS.length}
               onChange={handleFilterChange}
               onClearAll={handleClearAll}
-              rememberCountry={remember}
-              onToggleRememberCountry={() => toggleRemember(!remember)}
             />
           </div>
 
@@ -239,16 +236,68 @@ export const HomePage: React.FC = () => {
       {/* 4. Slow Auto-Scrolling Circular 3D Category Carousel (15 Categories) */}
       <CategoryCarousel />
 
-      {/* 5. Explore YouTube Tools by Country (10 Markets) */}
-      <CountryGrid
-        selectedCountry={remember ? preferredCountry : 'all'}
-        remember={remember}
-        onToggleRemember={() => toggleRemember(!remember)}
-        onResetCountry={clearPreference}
-        onSelectCountry={(slug) => {
-          if (remember) setPreferredCountry(slug);
-        }}
-      />
+      {/* 5. Practical YouTube Creator Guides Preview */}
+      <section aria-labelledby="home-guides-heading" className="py-10 sm:py-12 w-full max-w-full">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#A020F0]/18 border border-[#A020F0]/50 text-[#9333EA] dark:text-[#E879F9] shrink-0">
+                <BookOpen className="w-5 h-5" />
+              </span>
+              <div>
+                <h2
+                  id="home-guides-heading"
+                  className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0F172A] dark:text-white"
+                >
+                  YouTube Creator Guides
+                </h2>
+                <p className="text-xs text-[#475569] dark:text-[#CBD5E1]/75">
+                  Actionable tutorials paired with our free creator tools
+                </p>
+              </div>
+            </div>
+            <Link
+              to="/guides"
+              className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-bold text-[#FF0033] dark:text-white border border-[#FF0033]/60 bg-white dark:bg-[#080D24] hover:bg-[#FF0033] hover:text-white transition-all whitespace-nowrap"
+            >
+              <span>View All Guides</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {GUIDES.slice(0, 3).map((guide) => {
+              const cat = getGuideCategoryById(guide.category);
+              return (
+                <Link
+                  key={guide.slug}
+                  to={`/guides/${guide.slug}`}
+                  className="group glass-panel rounded-2xl p-5 border border-slate-200 dark:border-white/12 hover:border-[#00C8FF]/65 transition-all flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                      <span className="text-[#FF0033] dark:text-[#00F5FF] truncate">{cat?.shortName}</span>
+                      <span className="inline-flex items-center gap-1 text-[#64748B] dark:text-[#94A3B8] shrink-0">
+                        <Clock className="w-3 h-3" />
+                        {guide.readingTime}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-extrabold text-[#0F172A] dark:text-white leading-snug group-hover:text-[#FF0033] dark:group-hover:text-[#00F5FF] transition-colors">
+                      {guide.shortTitle}
+                    </h3>
+                    <p className="text-xs text-[#475569] dark:text-[#CBD5E1]/80 leading-relaxed line-clamp-2">
+                      {guide.description}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#0284C7] dark:text-[#38BDF8] group-hover:underline">
+                    <span>Read Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* 6. Two Promotional 3D Cards */}
       <section className="py-6 sm:py-10">
@@ -282,7 +331,7 @@ export const HomePage: React.FC = () => {
                 Monetize &amp; Track Earnings
               </h2>
               <p className="mt-2.5 text-sm text-[#CBD5E1] leading-relaxed">
-                Estimate ad revenue, compare RPM vs. CPM, and model channel goals in 10 global currencies.
+                Estimate ad revenue, compare RPM vs. CPM, and model channel goals with currency presets inside each tool.
               </p>
               <Link
                 to="/categories/monetization"
@@ -308,7 +357,7 @@ export const HomePage: React.FC = () => {
               { icon: ShieldCheck, label: 'Transparent Formulas', color: 'text-[#00C8FF]' },
               { icon: Layers, label: 'For Creators & Editors', color: 'text-[#FF1744]' },
               { icon: Users, label: 'Growth & Optimization', color: 'text-[#A020F0] dark:text-[#E879F9]' },
-              { icon: Headphones, label: 'Global Support (10 Markets)', color: 'text-[#00F5FF]' },
+              { icon: Headphones, label: 'Free Browser Utilities', color: 'text-[#00F5FF]' },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -436,7 +485,10 @@ export const HomePage: React.FC = () => {
         <AdsterraNativeBanner />
       </div>
 
-      {/* 10. Homepage FAQs */}
+      {/* 10. Explore the RajToolBox Network — All 26 Specialized Platforms */}
+      <NetworkSection />
+
+      {/* 11. Homepage FAQs */}
       <section aria-labelledby="home-faq-heading" className="py-10 sm:py-14">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
@@ -447,7 +499,7 @@ export const HomePage: React.FC = () => {
               Frequently Asked Questions
             </h2>
             <p className="mt-2 text-sm text-[#475569] dark:text-[#CBD5E1]/80">
-              Honest answers about formulas, browser privacy, and supported regions.
+              Honest answers about formulas, browser privacy, guides, and the RajToolBox Network.
             </p>
           </div>
           <FaqAccordion items={HOMEPAGE_FAQS} />

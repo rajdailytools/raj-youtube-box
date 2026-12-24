@@ -2,8 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
 import { filterAndSortTools, getCategoryById, getSearchSuggestions } from '../data/tools';
-import { getCountryBySlug } from '../data/countries';
-import { getSavedCountryPreference } from '../hooks/useCountryPreference';
 import { CircularOrb } from './CircularOrb';
 import { ToolIcon } from './ToolIcon';
 
@@ -12,18 +10,10 @@ interface SearchModalProps {
   onClose: () => void;
 }
 
-const CURRENCY_AWARE_TOOL_IDS = new Set(['earnings', 'revenue-goal', 'rpm-cpm']);
-
 export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
-
-  const savedCountry = useMemo(() => {
-    if (!isOpen) return undefined;
-    const pref = getSavedCountryPreference();
-    return pref.remember && pref.country !== 'all' ? getCountryBySlug(pref.country) : undefined;
-  }, [isOpen]);
 
   const results = useMemo(() => filterAndSortTools({ query, sort: 'relevant' }), [query]);
   const suggestions = useMemo(() => getSearchSuggestions(query, 6), [query]);
@@ -45,13 +35,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
 
   if (!isOpen) return null;
 
-  const handleSelect = (path: string, id: string) => {
+  const handleSelect = (path: string) => {
     onClose();
-    const target =
-      savedCountry && CURRENCY_AWARE_TOOL_IDS.has(id)
-        ? `${path}?currency=${encodeURIComponent(savedCountry.currency)}`
-        : path;
-    navigate(target);
+    navigate(path);
   };
 
   return (
@@ -130,7 +116,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                   <li key={tool.id}>
                     <button
                       type="button"
-                      onClick={() => handleSelect(tool.path, tool.id)}
+                      onClick={() => handleSelect(tool.path)}
                       className="w-full flex items-center justify-between gap-4 px-3 py-2.5 text-left rounded-2xl hover:bg-slate-100 dark:hover:bg-white/8 transition-colors group"
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
@@ -143,9 +129,6 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                           </p>
                           <p className="text-xs text-slate-500 dark:text-[#CBD5E1]/70 truncate">
                             {tool.categoryName} · {tool.toolType.charAt(0).toUpperCase() + tool.toolType.slice(1)}
-                            {savedCountry && CURRENCY_AWARE_TOOL_IDS.has(tool.id)
-                              ? ` · ${savedCountry.currency}`
-                              : ''}
                           </p>
                         </div>
                       </div>

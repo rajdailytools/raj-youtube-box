@@ -1568,9 +1568,9 @@ export const HOMEPAGE_FAQS = [
       'No. Earnings, RPM/CPM, and revenue goal calculations are mathematical estimates based on the numbers you enter. Actual YouTube creator revenue fluctuates by audience geography, niche, seasonality, watch time, ad formats, YouTube Premium share, and viewer ad-blocking.',
   },
   {
-    question: 'Do all tools work worldwide across the 10 listed countries?',
+    question: 'Do all tools work worldwide for international creators?',
     answer:
-      'Yes. YouTube creator tools work globally. Country pages localize currency formatting (INR, USD, GBP, CAD, AUD, EUR, AED, SGD, JPY), time zone labels, and regional language notes without inventing artificial country-specific differences.',
+      'Yes. Every calculator, generator, and checker on RajYouTubeBox works globally in your browser. Revenue tools include optional currency selectors directly inside each calculator interface.',
   },
   {
     question: 'Do thumbnail, banner, and SRT checker tools upload my files to a server?',
@@ -1583,13 +1583,13 @@ export const HOMEPAGE_FAQS = [
       'No. Title, description, tag, hashtag, chapter, channel name, script outline, keyword matrix, and video idea generators use practical local templates and rule-based formatting so they work immediately without fabricating live YouTube views, CTR scores, or search volume.',
   },
   {
-    question: 'Why does RajYouTubeBox.online focus on tools only?',
+    question: 'Does RajYouTubeBox also include YouTube guides and tutorials?',
     answer:
-      'RajYouTubeBox.online is strictly a tools-only utility platform built for fast calculations, generation, and workflow planning. Detailed guides and educational articles belong separately on RajYouTubeBox.info.',
+      'Yes. Visit our Guides section for practical tutorials covering YouTube SEO, channel setup, thumbnails, titles & descriptions, analytics, Shorts, publishing schedules, scripting, and sustainable channel growth.',
   },
   {
     question: 'Is RajYouTubeBox officially affiliated with YouTube or Google?',
     answer:
-      'No. RajYouTubeBox is an independent creator tools platform built as part of the RajToolBox Network and is not affiliated with, endorsed by, or operated by YouTube or Google.',
+      'No. RajYouTubeBox is an independent creator tools platform built as part of the RajToolBox Network (rajtoolbox.com) and is not affiliated with, endorsed by, or operated by YouTube or Google.',
   },
 ];

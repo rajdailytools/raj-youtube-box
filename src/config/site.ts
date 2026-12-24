@@ -2,20 +2,20 @@ const viteEnv = (import.meta as unknown as { env?: Record<string, string | undef
 
 export const SITE_CONFIG = {
   name: 'RajYouTubeBox',
-  tagline: 'Smart YouTube Tools. Made Simple.',
+  title: 'RajYouTubeBox — YouTube Creator Tools & Resources',
+  tagline: 'Create Smarter. Optimize Better. Grow Your Channel.',
   networkName: 'RajToolBox Network',
+  parentNetworkUrl: 'https://www.rajtoolbox.com/',
   founder: 'Raj Singh Sengar',
-  founderCredit: 'Made with ❤️ in India by Raj Singh Sengar.',
+  founderEducation: 'B.Sc. Physics',
+  founderRole: 'Founder of RajToolBox Network',
+  founderPhoto: '/assets/aistudio/1798105788942_f4e31304.jpg',
+  founderCredit: 'Founded by Raj Singh Sengar · B.Sc. Physics.',
   domain: 'rajyoutubebox.online',
   url: viteEnv?.VITE_SITE_URL || 'https://rajyoutubebox.online',
-  /**
-   * Optional configurable contact email.
-   * Set VITE_CONTACT_EMAIL in your environment to enable direct mailto links
-   * without hardcoding an unverified email address.
-   */
-  contactEmail: viteEnv?.VITE_CONTACT_EMAIL || '',
+  contactEmail: viteEnv?.VITE_CONTACT_EMAIL || 'rajdailytools@gmail.com',
   defaultDescription:
-    'Explore free YouTube creator tools for earnings estimates, watch time, monetization progress, thumbnail checks, video duration, upload planning, and growth calculations.',
+    'RajYouTubeBox provides free browser-based YouTube creator tools, calculators, SEO generators, thumbnail checkers, and practical creator guides. Part of the RajToolBox Network.',
 } as const;
 
 export function buildCanonicalUrl(pathname: string): string {

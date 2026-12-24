@@ -9,7 +9,6 @@ import {
   type ToolType,
 } from '../data/tools';
 import { useSEO } from '../hooks/useSEO';
-import { useCountryPreference } from '../hooks/useCountryPreference';
 import { ToolCard } from '../components/ToolCard';
 import {
   ToolDiscoveryFilterBar,
@@ -19,11 +18,9 @@ import { AdsterraBanner, AdsterraNativeBanner } from '../components/AdUnit';
 
 export const AllToolsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { remember, toggleRemember } = useCountryPreference();
-
   const filters: DiscoveryFilterState = {
     query: searchParams.get('q') || '',
-    country: searchParams.get('country') || 'all',
+    country: 'all',
     filterCategory: (searchParams.get('category') as FilterCategory) || 'all',
     toolType: (searchParams.get('type') as ToolType | 'all') || 'all',
     contentType: (searchParams.get('content') as ContentType | 'all') || 'all',
@@ -32,7 +29,7 @@ export const AllToolsPage: React.FC = () => {
 
   useSEO({
     title: `All ${TOOLS.length} YouTube Creator Tools — Free Browser Directory`,
-    description: `Browse, search, and filter all ${TOOLS.length} free browser-based YouTube creator tools across 15 categories and 10 global markets.`,
+    description: `Browse, search, and filter all ${TOOLS.length} free browser-based YouTube creator tools across 15 categories.`,
     path: '/tools',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -44,7 +41,6 @@ export const AllToolsPage: React.FC = () => {
     const merged = { ...filters, ...next };
     const params = new URLSearchParams();
     if (merged.query.trim()) params.set('q', merged.query);
-    if (merged.country !== 'all') params.set('country', merged.country);
     if (merged.filterCategory !== 'all') params.set('category', merged.filterCategory);
     if (merged.toolType !== 'all') params.set('type', merged.toolType);
     if (merged.contentType !== 'all') params.set('content', merged.contentType);
@@ -77,8 +73,6 @@ export const AllToolsPage: React.FC = () => {
           totalCount={TOOLS.length}
           onChange={handleChange}
           onClearAll={handleClearAll}
-          rememberCountry={remember}
-          onToggleRememberCountry={() => toggleRemember(!remember)}
           defaultExpanded
         />
       </div>
